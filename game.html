@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang='fr'>
     <head>
 
         <title>Super Markup World</title>
@@ -49,12 +49,12 @@
                 stats = {
                     level: null
                 },
-				story = [
-					'Pixel e Pixella vivono nel Mondo Super Markup, creato dal grande architetto Markup Polo.',
-					'In una bella giornata di sole in cui Pixel e Pixella hanno visitato la regione montuosa del Divland ...',
-					'...il malvagio architetto Mosiac è crollato tutte le montagne <br>Pixella in qualche modo eluso il disastro utilizzando un tag hyperlink.',
-					'Ma ora Pixel e Pixella sono separati!',
-					'Sta a te, Pixel, trovare Pixella e salvare Divland.'
+                story = [
+					'Pixel et Pixella vivent dans le Monde Super Markup, créé par le grand architecte Markup Polo.',
+					'Par une belle journée ensoleillée, Pixel et Pixella ont visité la région montagneuse de Divland ...',
+					'...le vil architecte Mosiac a fait s\'effondrer toutes les montagnes <br>Pixella a réussi à éviter le désastre en utilisant une balise de lien.',
+					'Mais maintenant, Pixel et Pixella sont séparés !',
+					'À toi de jouer, Pixel, pour retrouver Pixella et sauver Divland.'
 				];
             $(function () {
                 guy = $('#guy');
@@ -73,23 +73,23 @@
 				<span class='blue'>S</span><span class='red'>u</span><span class='yellow'>p</span><span class='green'>e</span><span class='blue'>r </span> <span class='red'>M</span><span class='green'>a</span><span class='yellow'>r</span><span class='red'>k</span><span class='blue'>u</span><span class='green'>p</span> <span class='yellow'>W</span><span class='red'>o</span><span class='blue'>r</span><span class='green'>l</span><span class='yellow'>d</span>
 			</h1>
 			<div id='storyText'></div>
-			<button type='button'>OK</button>
+                        <button type='button'>Continuer</button>
 		</div>
 
         <div id='endstory'>
-            <h1>Ce l'hai fatta!</h1>
+            <h1>Tu as réussi !</h1>
             <div><img src="images/player_big.gif" style="width:200px;height:200px"><img src="images/friend_big2.gif" style="margin-left:20px;width:200px;height:200px"></div>
-            <div>Congratulazioni, non solo hai salvato il tuo amico, ma hai anche imparato alcune preziose abilità lungo il percorso.</div>
+            <div>Félicitations, tu as non seulement sauvé ton ami, mais tu as aussi appris de précieuses compétences en chemin.</div>
             <br><br>
-            <div>Refresh the page to play again!</div>
+            <div>Actualise la page pour rejouer !</div>
         </div>
 
         <div class='collider' id='guy'>
             <div class='collider' id='horizontalCollider' style='width: 32px; height: 31px;'></div>
             <div id="speech-bubble">
                 <div id='speech-bubble-text'></div>
-                <span id='speech-bubble-prev' class='pointer faded no-select'>&lt; prev</span> |
-                <span id='speech-bubble-next' class='pointer no-select'>next &gt;</span>
+                <span id='speech-bubble-prev' class='pointer faded no-select'>&lt; préc.</span> |
+                <span id='speech-bubble-next' class='pointer no-select'>suiv. &gt;</span>
                 <span id='speech-bubble-close' class='pointer faded right no-select'>X</span>
             </div>
         </div>
@@ -108,10 +108,10 @@
         <div id='sandbox'></div>
 
         <div class='command-window'>
-            <div class='command-hint'>Finestra dei comandi HTML</div>
+            <div class='command-hint'>Fenêtre des commandes HTML</div>
             <div class='command-box'>
                 <textarea id='htmlcommand' rows="5" spellcheck="false"> &lt;div style='left:300px;bottom:100px'&gt;&lt;/div&gt;</textarea>
-                <button id='update' class='btn' type='button'>Crea</button>
+                <button id='update' class='btn' type='button'>Créer</button>
             </div>
         </div>
 
