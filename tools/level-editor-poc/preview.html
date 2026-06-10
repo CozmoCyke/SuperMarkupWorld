@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level Editor POC Preview</title>
+  <link rel="stylesheet" href="./output/sample_level.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #111827;
+      --panel: #f8fafc;
+      --ink: #111827;
+      --muted: #475569;
+      --accent: #0f766e;
+      --border: #0f172a;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 48%, #334155 100%);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    .preview-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .preview-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      background: rgba(248, 250, 252, 0.96);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 14px 0;
+      padding: 12px;
+      background: rgba(248, 250, 252, 0.95);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .preview-tab {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #dbeafe;
+      color: #111827;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .preview-tab.is-active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .preview-copy {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-copy-button {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #e2e8f0;
+      color: #111827;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .preview-copy-button[disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .preview-copy-feedback {
+      min-width: 88px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    .preview-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .preview-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .preview-badge {
+      padding: 6px 10px;
+      font-weight: bold;
+      color: #fff;
+      background: var(--accent);
+      border: 2px solid var(--border);
+    }
+
+    .preview-stage-wrap {
+      display: none;
+      padding: 14px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+      overflow: auto;
+    }
+
+    .preview-stage-wrap.is-visible {
+      display: block;
+    }
+
+    .preview-code-wrap {
+      display: none;
+      padding: 14px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+      overflow: auto;
+    }
+
+    .preview-code-wrap.is-visible {
+      display: block;
+    }
+
+    .preview-stage {
+      position: relative;
+      min-width: 960px;
+      min-height: 540px;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      background: #88e6ff;
+    }
+
+    .preview-stage-placeholder {
+      position: absolute;
+      inset: 20px auto auto 20px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed rgba(15, 23, 42, 0.35);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .preview-code {
+      margin: 0;
+      padding: 16px;
+      min-height: 540px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .preview-code.is-empty {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-shell">
+    <header class="preview-header">
+      <div>
+        <h1 class="preview-title">Preview isolée v0.1</h1>
+        <p class="preview-note">Preview isolée - ne touche pas au moteur du jeu</p>
+      </div>
+      <div class="preview-badge">tools/level-editor-poc</div>
+    </header>
+
+    <nav class="preview-toolbar" aria-label="Navigation preview">
+      <button class="preview-tab is-active" type="button" data-view="preview">Preview</button>
+      <button class="preview-tab" type="button" data-view="json">JSON</button>
+      <button class="preview-tab" type="button" data-view="html">HTML</button>
+      <button class="preview-tab" type="button" data-view="css">CSS</button>
+      <div class="preview-copy">
+        <button id="preview-copy-button" class="preview-copy-button" type="button">Copier</button>
+        <span id="preview-copy-feedback" class="preview-copy-feedback" aria-live="polite"></span>
+      </div>
+    </nav>
+
+    <section class="preview-stage-wrap" aria-label="preview du niveau" data-view-panel="preview">
+      <div id="preview-stage" class="preview-stage">
+        <div class="preview-stage-placeholder">Chargement du niveau généré...</div>
+      </div>
+    </section>
+
+    <section class="preview-code-wrap" aria-label="source de la POC" data-view-panel="json">
+      <pre id="preview-code-json" class="preview-code is-empty">Chargement du JSON...</pre>
+    </section>
+
+    <section class="preview-code-wrap" aria-label="source HTML générée" data-view-panel="html">
+      <pre id="preview-code-html" class="preview-code is-empty">Chargement du HTML...</pre>
+    </section>
+
+    <section class="preview-code-wrap" aria-label="source CSS générée" data-view-panel="css">
+      <pre id="preview-code-css" class="preview-code is-empty">Chargement du CSS...</pre>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.preview-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-view-panel]'));
+      var stage = document.getElementById('preview-stage');
+      var jsonCode = document.getElementById('preview-code-json');
+      var htmlCode = document.getElementById('preview-code-html');
+      var cssCode = document.getElementById('preview-code-css');
+      var copyButton = document.getElementById('preview-copy-button');
+      var copyFeedback = document.getElementById('preview-copy-feedback');
+      var activeView = 'preview';
+      var sourceCache = {
+        json: '',
+        html: '',
+        css: ''
+      };
+
+      var escapeHtml = function (value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      };
+
+      var setActiveView = function (viewName) {
+        activeView = viewName;
+        tabs.forEach(function (tab) {
+          tab.classList.toggle('is-active', tab.getAttribute('data-view') === viewName);
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('is-visible', panel.getAttribute('data-view-panel') === viewName);
+        });
+        copyButton.disabled = viewName === 'preview';
+        copyFeedback.textContent = viewName === 'preview' ? '' : '';
+      };
+
+      var loadText = function (url, targetEl, emptyLabel) {
+        return fetch(url)
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('Impossible de charger ' + url);
+            }
+            return response.text();
+          })
+          .then(function (text) {
+            sourceCache[url.indexOf('editable_level_sample.json') !== -1 ? 'json' : url.indexOf('sample_level.html') !== -1 ? 'html' : 'css'] = text;
+            targetEl.classList.remove('is-empty');
+            targetEl.innerHTML = escapeHtml(text);
+            if (!text.trim()) {
+              targetEl.classList.add('is-empty');
+              targetEl.textContent = emptyLabel;
+            }
+            return text;
+          })
+          .catch(function (error) {
+            targetEl.classList.add('is-empty');
+            targetEl.textContent = 'Erreur de chargement: ' + error.message;
+            console.error(error);
+            return '';
+          });
+      };
+
+      var setCopyFeedback = function (message) {
+        copyFeedback.textContent = message || '';
+      };
+
+      var copyActiveSource = async function () {
+        var key = activeView;
+        var text = sourceCache[key] || '';
+
+        if (!text) {
+          setCopyFeedback('Rien à copier');
+          return;
+        }
+
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+          } else {
+            var temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', 'readonly');
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            var copied = document.execCommand && document.execCommand('copy');
+            document.body.removeChild(temp);
+            if (!copied) {
+              throw new Error('copy command failed');
+            }
+          }
+          setCopyFeedback('Copié');
+        } catch (error) {
+          console.error(error);
+          setCopyFeedback('Erreur copie');
+        }
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setActiveView(tab.getAttribute('data-view'));
+        });
+      });
+
+      copyButton.addEventListener('click', async function () {
+        if (copyButton.disabled) {
+          setCopyFeedback('Rien à copier');
+          return;
+        }
+        await copyActiveSource();
+      });
+
+      setActiveView('preview');
+
+      fetch('./output/sample_level.html')
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Impossible de charger sample_level.html');
+          }
+          return response.text();
+        })
+        .then(function (html) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(html, 'text/html');
+          var bodyContent = doc.body ? doc.body.innerHTML : '';
+          stage.innerHTML = bodyContent || '<div class="preview-stage-placeholder">Aucun contenu à afficher.</div>';
+        })
+        .catch(function (error) {
+          stage.innerHTML = '<div class="preview-stage-placeholder">Erreur de chargement: ' + error.message + '</div>';
+          console.error(error);
+        });
+
+      loadText('./editable_level_sample.json', jsonCode, 'Aucun JSON à afficher.');
+      loadText('./output/sample_level.html', htmlCode, 'Aucun HTML à afficher.');
+      loadText('./output/sample_level.css', cssCode, 'Aucun CSS à afficher.');
+    }());
+  </script>
+</body>
+</html>

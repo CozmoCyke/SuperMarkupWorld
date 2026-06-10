@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>POC Level Editor - Real Components</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="sample_level.css">
+</head>
+<body>
+  <!-- Dialogue intro_01: Commence par atteindre le portail et garde le niveau lisible. -->
+  <!-- Objective objective_main: Construire un niveau lisible avec de vrais composants du jeu. -->
+  <!-- Validation rule_guy: #guy -> bottom=150px -->
+  <!-- Validation rule_goal: #goal -> right=100px -->
+  <!-- Validation rule_platform: .obstacle.levelplatform -> bottom=80px -->
+
+  <!-- guy -->
+  <div id="guy" class="collider" data-runtime-role="player" data-pedagogical-role="avatar" style="position:absolute;width:2em;height:2em;bottom:150px;left:100px;z-index:4;background:url(&#39;../../../images/player3.gif&#39;) no-repeat;background-size:100%" title="type=player | runtime=player | Le joueur du jeu est un vrai composant HTML.">
+    <!-- horizontalCollider -->
+    <div id="horizontalCollider" class="collider" data-runtime-role="collision-box" style="width:32px;height:31px" title="type=collision-box | runtime=collision-box | Le collider horizontal existe déjà dans le joueur."></div>
+    <!-- speech-bubble -->
+    <div id="speech-bubble" data-runtime-role="speech-bubble" style="position:absolute;bottom:10px;left:80px;display:table-cell;overflow-wrap:break-word;word-wrap:break-word;font-size:12pt;color:black;background-color:#ffffff;border:6px solid #000000;padding:10px;z-index:4;min-height:50px;min-width:350px;font-family:nokia, Arial, sans-serif;background:#FFFFFF" title="type=dialogue-box | runtime=dialogue-box | Le dialogue du personnage reste un vrai bloc HTML.">
+      <!-- speech-bubble-text -->
+      <div id="speech-bubble-text" data-runtime-role="dialogue-text" title="type=dialogue-text | runtime=dialogue-text | Le texte affiché par le personnage peut guider sans imposer la solution.">Commence par atteindre le portail et garde le niveau lisible.</div>
+      <!-- speech-bubble-prev -->
+      <span id="speech-bubble-prev" class="pointer faded no-select" data-runtime-role="dialogue-control" title="type=dialogue-control | runtime=dialogue-control | Les contrôles de dialogue existent déjà dans le jeu.">&lt; préc.</span>
+      <!-- speech-bubble-next -->
+      <span id="speech-bubble-next" class="pointer no-select" data-runtime-role="dialogue-control" title="type=dialogue-control | runtime=dialogue-control | Le panneau de dialogue peut être parcouru.">suiv. &gt;</span>
+      <!-- speech-bubble-close -->
+      <span id="speech-bubble-close" class="pointer faded right no-select" data-runtime-role="dialogue-control" title="type=dialogue-control | runtime=dialogue-control | Le dialogue peut aussi être fermé.">X</span>
+    </div>
+  </div>
+
+  <!-- level0 -->
+  <div id="level0" class="levels" data-level-source="poc-real-components" style="position:relative;width:960px;height:540px;overflow:hidden" title="type=level-container | runtime=level-container | Les vrais niveaux du jeu utilisent ce conteneur de type .levels.">
+    <!-- levelplatform-left -->
+    <div id="levelplatform-left" class="obstacle levelplatform" data-runtime-role="obstacle" style="width:200px;height:20px;bottom:80px;left:48px" title="type=platform | runtime=obstacle | Une plateforme réelle du jeu repose sur .levelplatform."></div>
+    <!-- wall-left -->
+    <div id="wall-left" class="obstacle wall wallleft" data-runtime-role="obstacle" style="width:200px;height:80px;bottom:0px;left:48px" title="type=wall | runtime=obstacle | Les murs latéraux sont des obstacles réels."></div>
+    <!-- floating-platform -->
+    <span id="floating-platform" class="obstacle platform-no-bottom move-left-right" data-runtime-role="obstacle" style="width:160px;height:20px;bottom:230px;left:320px" title="type=platform | runtime=obstacle | Les plateformes flottantes utilisent aussi de vrais sélecteurs du jeu."></span>
+    <!-- mid-platform -->
+    <div id="mid-platform" class="obstacle platform move-up-down" data-runtime-role="obstacle" style="width:200px;height:20px;bottom:180px;left:520px" title="type=platform | runtime=obstacle | Les classes d&#39;animation du jeu restent réutilisables."></div>
+    <!-- goal -->
+    <div id="goal" class="obstacle goal" data-runtime-role="goal" style="right:100px;bottom:100px" title="type=goal | runtime=goal | Le but du niveau utilise le vrai id #goal."></div>
+    <!-- friend -->
+    <div id="friend" class="obstacle friend" data-runtime-role="friend" style="right:80px;bottom:500px" title="type=friend | runtime=friend | Le PNJ ami du jeu est aussi un composant réel."></div>
+    <!-- water-hazard -->
+    <div id="water-hazard" class="obstacle water deathfield" data-runtime-role="hazard" style="z-index:-2;bottom:320px;left:300px;width:240px;height:20px" title="type=hazard | runtime=hazard | Les surfaces létales utilisent les classes du runtime du jeu.">
+      <!-- lava-pillar-left -->
+      <div id="lava-pillar-left" class="obstacle lava-pillar-left" data-runtime-role="hazard-part" title="type=hazard-part | runtime=hazard-part | Les piliers de lave sont des sous-composants réels."></div>
+      <!-- lava-pillar-right -->
+      <div id="lava-pillar-right" class="obstacle lava-pillar-right" data-runtime-role="hazard-part" title="type=hazard-part | runtime=hazard-part | Les piliers de lave peuvent être rangés sous le même parent."></div>
+    </div>
+    <!-- hint-1 -->
+    <div id="hint-1" class="hint" data-runtime-role="hint" style="display:block;max-width:420px;left:48px;bottom:420px" title="type=hint | runtime=hint | Les vrais niveaux contiennent aussi du texte de guidage.">
+      <!-- hint-1-paragraph -->
+      <p id="hint-1-paragraph" title="type=hint-text | runtime=hint-text | Le texte de niveau reste du HTML normal.">Aide-moi à atteindre le portail et à retrouver mon ami !</p>
+    </div>
+  </div>
+
+</body>
+</html>
