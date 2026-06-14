@@ -303,11 +303,11 @@
         },
         {
           "id": "water-hazard",
-          "type": "hazard",
+          "type": "water",
           "tag": "div",
           "classes": ["obstacle", "water", "deathfield"],
           "attributes": {
-            "data-runtime-role": "hazard"
+            "data-runtime-role": "water"
           },
           "textContent": "",
           "css": {
@@ -320,37 +320,37 @@
           "pedagogicalHints": [
             "Les surfaces létales utilisent les classes du runtime du jeu."
           ],
-          "runtimeRole": "hazard",
+          "runtimeRole": "water",
           "children": [
             {
               "id": "lava-pillar-left",
-              "type": "hazard-part",
+              "type": "lava-pillar",
               "tag": "div",
               "classes": ["obstacle", "lava-pillar-left"],
               "attributes": {
-                "data-runtime-role": "hazard-part"
+                "data-runtime-role": "lava-pillar"
               },
               "textContent": "",
               "css": {},
               "pedagogicalHints": [
                 "Les piliers de lave sont des sous-composants réels."
               ],
-              "runtimeRole": "hazard-part"
+              "runtimeRole": "lava-pillar"
             },
             {
               "id": "lava-pillar-right",
-              "type": "hazard-part",
+              "type": "lava-pillar",
               "tag": "div",
               "classes": ["obstacle", "lava-pillar-right"],
               "attributes": {
-                "data-runtime-role": "hazard-part"
+                "data-runtime-role": "lava-pillar"
               },
               "textContent": "",
               "css": {},
               "pedagogicalHints": [
                 "Les piliers de lave peuvent être rangés sous le même parent."
               ],
-              "runtimeRole": "hazard-part"
+              "runtimeRole": "lava-pillar"
             }
           ]
         },

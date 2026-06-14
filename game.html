@@ -16,33 +16,35 @@
 		<meta property="og:image" content="http://supermarkupworld.com/images/splash.png">
 		<meta name="description" content="A platformer where you solve puzzles using HTML and CSS">
 		<meta property="og:description" content="A platformer where you solve puzzles using HTML and CSS">
-		<link rel="icon" type="image/png" href="favicon.ico">
+        <link rel="icon" type="image/png" href="favicon.ico?v=20260610rt5">
 
         <!-- CSS files -->
-        <link href='css/actors.css' rel='stylesheet'>
-        <link href='css/main.css' rel='stylesheet'>
-        <link href='css/hazards.css' rel='stylesheet'>
-        <link href='css/animations.css' rel='stylesheet'>
+        <link href='css/actors.css?v=20260610rt5' rel='stylesheet'>
+        <link href='css/main.css?v=20260613rt1' rel='stylesheet'>
+        <link href='css/hazards.css?v=20260610rt5' rel='stylesheet'>
+        <link href='css/animations.css?v=20260610rt5' rel='stylesheet'>
 
         <!-- Levels -->
-        <link rel='import' href='levels/level0.html'>
-        <link rel='import' href='levels/level1.html'>
-        <link rel='import' href='levels/level2.html'>
-        <link rel='import' href='levels/level3.html'>
-        <link rel='import' href='levels/level4.html'>
-        <link rel='import' href='levels/level5.html'>
-        <link rel='import' href='levels/level6.html'>
-        <link rel='import' href='levels/level7.html'>
-        <link rel='import' href='levels/level8.html'>
+        <link rel='import' href='levels/level0.html?v=20260610rt5'>
+        <link rel='import' href='levels/level1.html?v=20260610rt5'>
+        <link rel='import' href='levels/level2.html?v=20260610rt5'>
+        <link rel='import' href='levels/level3.html?v=20260610rt5'>
+        <link rel='import' href='levels/level4.html?v=20260610rt5'>
+        <link rel='import' href='levels/level5.html?v=20260610rt5'>
+        <link rel='import' href='levels/level6.html?v=20260610rt5'>
+        <link rel='import' href='levels/level7.html?v=20260610rt5'>
+        <link rel='import' href='levels/level8.html?v=20260610rt5'>
+        <link rel='import' href='levels/level9.html?v=20260610rt5'>
+        <link rel='import' href='levels/level_end.html?v=20260610rt5'>
 
 		<!-- For firefox! -->
-        <script src='js/webcomponentsjs/webcomponents.js'></script>
+        <script src='js/webcomponentsjs/webcomponents.js?v=20260610rt5'></script>
 		
         <!-- Javascripts -->
-        <script src='js/jquery-1.12.0.min.js'></script>
-        <script src='js/jquery-collision.min.js'></script>
-        <script src='js/watchjs/src/watch.min.js'></script>
-		<script src='js/collisions.js'></script>
+        <script src='js/jquery-1.12.0.min.js?v=20260610rt5'></script>
+        <script src='js/jquery-collision.min.js?v=20260610rt5'></script>
+        <script src='js/watchjs/src/watch.min.js?v=20260610rt5'></script>
+		<script src='js/collisions.js?v=20260610rt5'></script>
         <script>
             // Globals.
             var guy, playable = false,
@@ -61,9 +63,10 @@
             });
         </script>
 
-        <script src='js/input.js'></script>
-        <script src='js/game.js'></script>
-        <script src='js/engine.js'></script>
+<script src='js/input.js?v=20260613rt1'></script>
+<script src='js/edit-bag-resizer.js?v=20260613rt1'></script>
+<script src='js/game.js?v=20260613rt1'></script>
+<script src='js/engine.js?v=20260613rt1'></script>
 
     </head>
     <body>
@@ -94,6 +97,14 @@
             </div>
         </div>
 
+        <div class='game-logo-banner' aria-label='Super Markup World'>
+            <h1 class='game-logo-banner-title' aria-hidden='true'>
+                <span class='blue'>S</span><span class='red'>u</span><span class='yellow'>p</span><span class='green'>e</span><span class='blue'>r </span>
+                <span class='red'>M</span><span class='green'>a</span><span class='yellow'>r</span><span class='red'>k</span><span class='blue'>u</span><span class='green'>p</span>
+                <span class='yellow'>W</span><span class='red'>o</span><span class='blue'>r</span><span class='green'>l</span><span class='yellow'>d</span>
+            </h1>
+        </div>
+
         <div class='game-window'></div>
 
         <div class='game-border'>
@@ -107,11 +118,64 @@
         </div>
         <div id='sandbox'></div>
 
-        <div class='command-window'>
-            <div class='command-hint'>Fenêtre des commandes HTML</div>
-            <div class='command-box'>
-                <textarea id='htmlcommand' rows="5" spellcheck="false"> &lt;div style='left:300px;bottom:100px'&gt;&lt;/div&gt;</textarea>
-                <button id='update' class='btn' type='button'>Créer</button>
+        <div class='command-window' aria-label='zone de commandes'>
+            <section class='edit-window' aria-label='Edit'>
+                <div id='level-indicator' class='level-indicator'>Edit Niveau 1/9</div>
+                <div class='command-box'>
+                    <textarea id='htmlcommand' rows="5" spellcheck="false"> &lt;div style='left:300px;bottom:100px'&gt;&lt;/div&gt;</textarea>
+                </div>
+            </section>
+
+            <div class='edit-bag-divider' role='separator' aria-orientation='vertical' aria-label='Redimensionner Edit et Sac' title='Redimensionner Edit et Sac'></div>
+
+            <aside class='bag-window' aria-label='Sac'>
+                <div class='bag-window-header'>
+                    <div class='bag-window-title'>Insérer</div>
+                    <span id='component-backpack-status' class='backpack-status'>Sac : vide</span>
+                </div>
+                <div class='insert-palette' aria-label='Palette de composants'>
+                    <div class='insert-palette-controls'>
+                        <label for='insert-category-select' class='insert-palette-label'>Catégorie :</label>
+                        <select id='insert-category-select' class='insert-category-select'>
+                            <option value=''>Chargement...</option>
+                        </select>
+                    </div>
+                    <div id='insert-palette-grid' class='insert-palette-grid' role='list' aria-live='polite'></div>
+                    <div id='insert-palette-detail' class='insert-palette-detail'>Sélectionnez un composant sûr.</div>
+                </div>
+                <div class='backpack-utility-section'>
+                    <div class='backpack-section-title'>Propriétés</div>
+                    <div class='backpack-actions-wrap'>
+                        <div id='backpack-actions' class='backpack-actions' aria-hidden='true'>
+                            <button id='backpack-copy-id' class='btn backpack-field' type='button' data-backpack-property='id'>ID</button>
+                            <button id='backpack-copy-class' class='btn backpack-field' type='button' data-backpack-property='class'>CLASS</button>
+                            <button id='backpack-copy-tag' class='btn backpack-field' type='button' data-backpack-property='tag'>TAG</button>
+                            <button id='backpack-copy-css' class='btn backpack-field' type='button' data-backpack-property='css'>Sélecteur CSS</button>
+                            <button id='backpack-copy-x' class='btn backpack-field' type='button' data-backpack-property='x'>X</button>
+                            <button id='backpack-copy-y' class='btn backpack-field' type='button' data-backpack-property='y'>Y</button>
+                            <button id='backpack-copy-xy' class='btn backpack-field' type='button' data-backpack-property='xy'>XY</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div id='debug-level-panel' class='debug-level-panel' aria-hidden='true'>
+            <div class='debug-level-title'>Debug niveau</div>
+            <div class='debug-level-row'>
+                <select id='debug-level-select' class='debug-level-select'>
+                    <option value='0'>0</option>
+                    <option value='1'>1</option>
+                    <option value='2'>2</option>
+                    <option value='3'>3</option>
+                    <option value='4'>4</option>
+                    <option value='5'>5</option>
+                    <option value='6'>6</option>
+                    <option value='7'>7</option>
+                    <option value='8'>8</option>
+                    <option value='9'>9</option>
+                </select>
+                <button id='debug-level-load' class='btn debug-level-load' type='button'>Charger</button>
             </div>
         </div>
 
@@ -140,8 +204,18 @@
         </audio>
 
 
- <div id="restart-button" class="button-container" style="margin-right:60px"><img style="width:32px;height:32px;" src="images/restart.png"></div>
+		<div id="restart-button" class="button-container" style="margin-right:60px"><img style="width:32px;height:32px;" src="images/restart.png"></div>
         
+        <div id='debug-axes-overlay' class='debug-axes-overlay' aria-hidden='true'>
+            <div class='debug-axes-axis debug-axes-axis-x'>
+                <span class='debug-axes-axis-line'></span>
+            </div>
+            <div class='debug-axes-axis debug-axes-axis-y'>
+                <span class='debug-axes-axis-line'></span>
+            </div>
+            <div class='debug-axes-coordinate-label'>X: 0, Y: 0</div>
+        </div>
+
         <div class="tooltip">Tooltip</div>
     </body>
 

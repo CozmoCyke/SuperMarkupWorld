@@ -1,0 +1,15 @@
+- amélioration de Super Markup World = Super Markup !
+. F12 toggle "Fenetre des commandes HTML" -> Edit 
+  La fenetre apparait soit quand on glisse vers la fenetre EDIT invisible ou elle apparait e permanence HOLD avec F12
+  
+. Un sac de composants doit apparaitre à droite en dehors de la fenetre d'affichage du jeu.
+
+. Chaque composant peut etre modifié dans Edit sous forme du code complet. chaque modif cree une version du composant qui apparait dans la liste Personelle.   
+
+. Chaque composant peut etre placé par clic sur le composant puis clic dans la fenetre de jeu.
+
+. Le composant dans la fenetre de jeu peut subir des modifictions mais toutes les modifs doivent apparaitre sous la forme de code HMTL/CSS !
+
+. Le x fermeture de la fenetre de dialogue doit etre au coin supérieur droit pas au coin inferieur droit.
+
+

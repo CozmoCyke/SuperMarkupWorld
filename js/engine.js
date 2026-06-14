@@ -107,7 +107,7 @@ $(function () {
 
             // Player touched friend!
             } else if (collisions[i].obstacle.className.indexOf('friend') !== -1) {
-                localStorage.setItem('level', 0);
+                window.persistLevelProgress(0);
                 $('#endstory').fadeIn(500);
                 return;
 
@@ -116,7 +116,7 @@ $(function () {
                 document.getElementById('next_level').play();
                 resetPlayerPos();
                 stats.level++;
-                localStorage.setItem("level", stats.level);
+                window.persistLevelProgress(stats.level);
                 resetPlayerPos();
                 return;
 

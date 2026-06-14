@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>POC Level Editor - Real level sample</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="sample_level.css">
+</head>
+<body>
+  <!-- Objective objective_main: Comparer la preview isolée avec le niveau 6 réel du jeu. -->
+  <!-- Validation rule_goal: #goal -> left=860px -->
+  <!-- Validation rule_platform_move: .move-up-down -> animation=upAndDown 4s ease-in-out infinite -->
+
+  <!-- level6 -->
+  <div id="level6" class="levels" data-level-source="real-level-validation" style="position:relative;width:960px;height:540px;overflow:hidden" title="type=level-container | runtime=level-container | Le vrai niveau s&#39;appuie sur un conteneur .levels.">
+    <!-- platform -->
+    <div class="obstacle levelplatform" data-runtime-role="obstacle" style="width:200px;height:20px;bottom:80px;left:48px" title="type=platform | runtime=obstacle | Plateforme fixe réelle du niveau 6."></div>
+    <!-- wall -->
+    <div class="obstacle wall" data-runtime-role="obstacle" style="width:200px;height:80px;bottom:0px;left:48px" title="type=wall | runtime=obstacle | Le mur gauche du niveau 6 est un vrai obstacle."></div>
+    <!-- platform -->
+    <p class="platform obstacle move-up-down" data-runtime-role="obstacle" style="bottom:120px;left:160px" title="type=platform | runtime=obstacle | Plateforme mobile verticale réelle."></p>
+    <!-- platform -->
+    <p class="platform obstacle move-up-down-alt" data-runtime-role="obstacle" style="bottom:300px;left:380px" title="type=platform | runtime=obstacle | Deuxième plateforme mobile réelle."></p>
+    <!-- platform -->
+    <div class="obstacle levelplatform" data-runtime-role="obstacle" style="z-index:-1;width:30px;height:420px;bottom:0px;left:800px" title="type=platform | runtime=obstacle | Le niveau 6 contient aussi une structure verticale à droite."></div>
+    <!-- goal -->
+    <div id="goal" class="obstacle goal" data-runtime-role="goal" style="left:860px;bottom:60px" title="type=goal | runtime=goal | Le vrai objectif du niveau reste une cible HTML simple."></div>
+    <!-- platform -->
+    <div class="obstacle levelplatform" data-runtime-role="obstacle" style="width:200px;height:20px;bottom:40px;left:800px" title="type=platform | runtime=obstacle | Un appui final est présent juste avant la sortie."></div>
+    <!-- wall -->
+    <div class="obstacle wall" data-runtime-role="obstacle" style="width:200px;height:40px;bottom:0px;left:800px" title="type=wall | runtime=obstacle | Le mur final clôt le niveau à droite."></div>
+    <!-- hint-1 -->
+    <div id="hint-1" class="hint" data-runtime-role="hint" style="display:block;max-width:480px;left:48px;bottom:420px" title="type=hint | runtime=hint | Les vrais niveaux utilisent aussi des hints HTML.">
+      <!-- hint-text -->
+      <p title="type=hint-text | runtime=hint-text | Le texte peut expliquer la logique sans imposer la solution.">Hé... ces plateformes bougent.....</p>
+    </div>
+    <!-- hint -->
+    <div class="hint" data-runtime-role="hint" style="display:block;max-width:580px;left:48px;bottom:360px" title="type=hint | runtime=hint | Un second hint rend le niveau plus pédagogique.">
+      <!-- hint-text -->
+      <p title="type=hint-text | runtime=hint-text | Le niveau montre directement l&#39;effet du tag HTML.">J&#39;en ai déjà entendu parler. Un &lt;p&gt; ne se comporte pas comme un &lt;div&gt; : essaie-le si tu veux voir ce qui change.</p>
+    </div>
+  </div>
+
+</body>
+</html>

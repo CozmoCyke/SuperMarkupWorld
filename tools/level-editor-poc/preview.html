@@ -79,6 +79,31 @@
       gap: 8px;
     }
 
+    .preview-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 10px;
+      border-right: 2px solid rgba(15, 23, 42, 0.18);
+    }
+
+    .preview-source-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    .preview-source-select {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: #111827;
+      padding: 7px 10px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     .preview-copy-button {
       appearance: none;
       border: 2px solid var(--border);
@@ -135,6 +160,67 @@
       display: block;
     }
 
+    .editor-row {
+      display: none;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .editor-row.is-visible {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      overflow-x: auto;
+    }
+
+    .edit-panel {
+      flex: 1 1 auto;
+      min-width: 260px;
+      max-width: none;
+      padding: 14px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+      box-sizing: border-box;
+    }
+
+    .edit-panel-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .edit-panel-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .edit-panel-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .preview-workspace {
+      display: none;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .preview-workspace.is-visible {
+      display: block;
+    }
+
+    .preview-stage-column {
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+
     .preview-code-wrap {
       display: none;
       padding: 14px;
@@ -153,6 +239,51 @@
       min-width: 960px;
       min-height: 540px;
       border: 2px solid rgba(15, 23, 42, 0.25);
+      background: #88e6ff;
+    }
+
+    .preview-highlight-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .preview-highlight-box {
+      position: absolute;
+      border: 4px solid rgba(255, 217, 77, 0.98);
+      background: rgba(255, 217, 77, 0.14);
+      box-shadow: 0 0 0 6px rgba(255, 217, 77, 0.18), 0 0 18px rgba(255, 217, 77, 0.25);
+      border-radius: 10px;
+      box-sizing: border-box;
+      transition: transform 120ms ease, width 120ms ease, height 120ms ease, opacity 120ms ease;
+    }
+
+    .preview-highlight-label {
+      position: absolute;
+      left: 0;
+      top: -26px;
+      max-width: 100%;
+      padding: 3px 8px;
+      background: rgba(17, 24, 39, 0.92);
+      color: #f8fafc;
+      border: 2px solid rgba(255, 217, 77, 0.98);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+    }
+
+    .preview-game-frame {
+      display: block;
+      width: 100%;
+      min-width: 960px;
+      height: 540px;
+      border: 0;
       background: #88e6ff;
     }
 
@@ -185,6 +316,218 @@
     .preview-code.is-empty {
       color: #94a3b8;
     }
+
+    .preview-components-wrap {
+      display: none;
+      flex: 0 0 260px;
+      min-width: 240px;
+      max-width: 280px;
+      padding: 14px;
+      background: rgba(248, 250, 252, 0.94);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+      overflow: auto;
+      box-sizing: border-box;
+    }
+
+    .preview-components-wrap.is-visible {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-components-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preview-components-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .preview-components-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .preview-components-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-components-refresh {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #dbeafe;
+      color: #111827;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .preview-components-preview-edit,
+    .preview-components-reset-all {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #fde68a;
+      color: #111827;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .preview-components-reset-all {
+      background: #fecaca;
+    }
+
+    .preview-components-export-html {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #bbf7d0;
+      color: #111827;
+      padding: 8px 12px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .preview-components-refresh[disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .preview-components-status {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    .preview-components-listbox {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 220px;
+      height: auto;
+      padding: 8px;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      background: #fff;
+      color: #111827;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.35;
+      box-sizing: border-box;
+    }
+
+    .preview-components-listbox option {
+      padding: 3px 4px;
+    }
+
+    .preview-insert-bridge {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid rgba(15, 23, 42, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.12);
+    }
+
+    .preview-insert-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .preview-insert-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--muted);
+    }
+
+    .preview-insert-select {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: #111827;
+      padding: 7px 10px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+
+    .preview-insert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      max-height: 250px;
+      padding-right: 2px;
+    }
+
+    .preview-insert-item {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #dbeafe;
+      color: #111827;
+      padding: 8px 10px;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-insert-item.is-selected {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .preview-insert-item--class {
+      background: #fef3c7;
+    }
+
+    .preview-insert-detail {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 2px solid rgba(15, 23, 42, 0.18);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .preview-debug-editor-proxy {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      overflow: auto;
+      padding: 12px;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      background: #fff;
+      color: #111827;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      box-sizing: border-box;
+    }
   </style>
 </head>
 <body>
@@ -192,7 +535,7 @@
     <header class="preview-header">
       <div>
         <h1 class="preview-title">Preview isolée v0.1</h1>
-        <p class="preview-note">Preview isolée - ne touche pas au moteur du jeu</p>
+        <p class="preview-note">Preview isolée pour comparer le sample et le vrai runtime du jeu</p>
       </div>
       <div class="preview-badge">tools/level-editor-poc</div>
     </header>
@@ -202,15 +545,73 @@
       <button class="preview-tab" type="button" data-view="json">JSON</button>
       <button class="preview-tab" type="button" data-view="html">HTML</button>
       <button class="preview-tab" type="button" data-view="css">CSS</button>
+      <button class="preview-tab" type="button" data-view="levels">Levels HTML</button>
+      <label class="preview-source" for="preview-source-select">
+        <span class="preview-source-label">Source</span>
+        <select id="preview-source-select" class="preview-source-select">
+          <option value="sample">Sample POC</option>
+          <option value="real">Real game render</option>
+        </select>
+      </label>
       <div class="preview-copy">
         <button id="preview-copy-button" class="preview-copy-button" type="button">Copier</button>
         <span id="preview-copy-feedback" class="preview-copy-feedback" aria-live="polite"></span>
       </div>
     </nav>
 
-    <section class="preview-stage-wrap" aria-label="preview du niveau" data-view-panel="preview">
-      <div id="preview-stage" class="preview-stage">
-        <div class="preview-stage-placeholder">Chargement du niveau généré...</div>
+    <section class="editor-row is-visible" aria-label="zone d'édition" data-view-panel="preview">
+      <section class="edit-panel" aria-label="Edit">
+        <div class="edit-panel-header">
+          <div>
+            <h2 class="edit-panel-title">Edit</h2>
+            <p class="edit-panel-note">HTML du composant sélectionné</p>
+          </div>
+        </div>
+        <textarea id="preview-debug-editor-proxy" class="preview-debug-editor-proxy" aria-label="Edit" tabindex="-1"></textarea>
+      </section>
+
+      <aside class="preview-components-wrap" aria-label="Sac évolué" data-view-panel="preview">
+        <section class="preview-insert-bridge" aria-label="Palette Insérer runtime">
+          <div class="preview-components-header">
+            <div>
+              <h2 class="preview-components-title">Insérer</h2>
+              <p class="preview-components-note">Même palette que le vrai runtime</p>
+            </div>
+            <div id="preview-insert-status" class="preview-components-status">En attente</div>
+          </div>
+          <div class="preview-insert-controls">
+            <label for="preview-insert-category-select" class="preview-insert-label">Catégorie :</label>
+            <select id="preview-insert-category-select" class="preview-insert-select">
+              <option value="">Chargement...</option>
+            </select>
+          </div>
+          <div id="preview-insert-grid" class="preview-insert-grid" role="list" aria-live="polite"></div>
+          <div id="preview-insert-detail" class="preview-insert-detail">Sélectionnez un composant sûr.</div>
+        </section>
+        <div class="preview-components-header">
+          <div>
+            <h2 class="preview-components-title">Sac évolué</h2>
+            <p class="preview-components-note">Lecture seule sur le niveau courant</p>
+          </div>
+          <div id="preview-components-status" class="preview-components-status">En attente</div>
+        </div>
+        <div class="preview-components-actions">
+          <button id="preview-components-refresh" class="preview-components-refresh" type="button">Refresh components</button>
+          <button id="preview-components-preview-edit" class="preview-components-preview-edit" type="button">Preview edit</button>
+          <button id="preview-components-reset-all" class="preview-components-reset-all" type="button">Reset all</button>
+          <button id="preview-components-export-html" class="preview-components-export-html" type="button">Copy edited level HTML</button>
+          <span id="preview-components-export-feedback" class="preview-copy-feedback" aria-live="polite"></span>
+        </div>
+        <label for="preview-components-listbox" class="preview-source-label">Listbox des composants</label>
+        <select id="preview-components-listbox" class="preview-components-listbox" size="8" aria-label="Listbox des composants"></select>
+      </aside>
+    </section>
+
+    <section class="preview-workspace is-visible" aria-label="preview du niveau" data-view-panel="preview">
+      <div class="preview-stage-column">
+        <div id="preview-stage" class="preview-stage">
+          <div class="preview-stage-placeholder">Chargement du niveau généré...</div>
+        </div>
       </div>
     </section>
 
@@ -225,24 +626,102 @@
     <section class="preview-code-wrap" aria-label="source CSS générée" data-view-panel="css">
       <pre id="preview-code-css" class="preview-code is-empty">Chargement du CSS...</pre>
     </section>
+
+    <section class="preview-code-wrap" aria-label="source HTML runtime" data-view-panel="levels">
+      <pre id="preview-code-levels" class="preview-code is-empty">Chargement du Levels HTML...</pre>
+    </section>
   </div>
 
   <script>
     (function () {
+      var cacheBust = '?v=level-editor-poc-20260612-edit-bag-sync';
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.preview-tab'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('[data-view-panel]'));
       var stage = document.getElementById('preview-stage');
       var jsonCode = document.getElementById('preview-code-json');
       var htmlCode = document.getElementById('preview-code-html');
       var cssCode = document.getElementById('preview-code-css');
+      var levelsCode = document.getElementById('preview-code-levels');
+      var sourceSelect = document.getElementById('preview-source-select');
+      var sourceBadge = document.querySelector('.preview-badge');
       var copyButton = document.getElementById('preview-copy-button');
       var copyFeedback = document.getElementById('preview-copy-feedback');
+      var componentsRefreshButton = document.getElementById('preview-components-refresh');
+      var previewEditButton = document.getElementById('preview-components-preview-edit');
+      var resetAllButton = document.getElementById('preview-components-reset-all');
+      var exportHtmlButton = document.getElementById('preview-components-export-html');
+      var exportFeedback = document.getElementById('preview-components-export-feedback');
+      var draftStatus = document.getElementById('preview-components-draft-status');
+      var debugEditorProxy = document.getElementById('preview-debug-editor-proxy');
+      var insertCategorySelect = document.getElementById('preview-insert-category-select');
+      var insertGrid = document.getElementById('preview-insert-grid');
+      var insertDetail = document.getElementById('preview-insert-detail');
+      var insertStatus = document.getElementById('preview-insert-status');
+      var componentsListbox = document.getElementById('preview-components-listbox');
+      var componentsStatus = document.getElementById('preview-components-status');
+      var componentsWrap = document.querySelector('.preview-components-wrap');
+      var previewFrame = null;
       var activeView = 'preview';
+      var activeSourceMode = 'real';
+      var selectedComponentHtml = '';
+      var selectedComponentStorageKey = 'level-editor-poc:selected-component-html';
+      var previewDraftStorageKey = 'level-editor-poc:preview-drafts';
+      var runtimeComponentsStorageKey = 'level-editor-poc:runtime-components';
+      var runtimeComponentsCache = [];
+      var componentRuntimeKeyMap = typeof WeakMap === 'function' ? new WeakMap() : null;
+      var nextComponentRuntimeKey = 1;
+      var lastSelectedComponentIndex = -1;
+      var previewEditRecords = Object.create(null);
+      var highlightedComponentElement = null;
+      var highlightedComponentItem = null;
+      var highlightedComponentLiveElement = null;
+      var highlightLayer = null;
+      var highlightStyleId = 'level-editor-poc-highlight-style';
+      var insertPaletteState = null;
+      var insertPaletteSelectedCategory = '';
+      var insertPaletteSelectedKey = '';
+      var runtimeInsertPaletteEventTarget = null;
+      var sourceConfigs = {
+        sample: {
+          label: 'Sample POC',
+          files: {
+            json: './editable_level_sample.json',
+            html: './output/sample_level.html',
+            css: './output/sample_level.css',
+            levels: './output/sample_level_levels.html'
+          }
+        },
+        real: {
+          label: 'Real game render',
+          level: 6,
+          files: {
+            json: './real_level_sample.json',
+            html: './output/real_level_sample.html',
+            css: './output/real_level_sample.css',
+            levels: '../../levels/level6.html'
+          }
+        }
+      };
       var sourceCache = {
         json: '',
         html: '',
-        css: ''
+        css: '',
+        levels: ''
       };
+      var componentScanSelectors = [
+        '.obstacle',
+        '.platform',
+        '.platform-no-bottom',
+        '.levelplatform',
+        '.wall',
+        '.water',
+        '.deathfield',
+        '.lava-pillar-left',
+        '.lava-pillar-right',
+        '#goal',
+        '.hint',
+        '#friend'
+      ];
 
       var escapeHtml = function (value) {
         return String(value)
@@ -263,9 +742,1250 @@
         });
         copyButton.disabled = viewName === 'preview';
         copyFeedback.textContent = viewName === 'preview' ? '' : '';
+        if (typeof updatePreviewActionAvailability === 'function') {
+          updatePreviewActionAvailability();
+        }
       };
 
-      var loadText = function (url, targetEl, emptyLabel) {
+      var getRealGameDocument = function () {
+        if (!previewFrame || !previewFrame.contentWindow || !previewFrame.contentDocument) {
+          return null;
+        }
+
+        try {
+          return previewFrame.contentDocument;
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
+      };
+
+      var getRuntimeEditorElement = function () {
+        var runtimeDoc = getGameRuntimeDocument();
+        if (!runtimeDoc) {
+          return null;
+        }
+
+        return runtimeDoc.querySelector('textarea');
+      };
+
+      var getSelectedComponentItem = function () {
+        var selectedIndex = componentsListbox ? componentsListbox.selectedIndex : -1;
+        var components = collectComponents();
+
+        if (selectedIndex < 0 || selectedIndex >= components.length) {
+          return null;
+        }
+
+        return components[selectedIndex];
+      };
+
+      var getSelectedComponentRecordKey = function (item) {
+        if (!item) {
+          return '';
+        }
+
+        if (item.recordKey) {
+          return item.recordKey;
+        }
+
+        return [item.order, item.selector, item.id || '', item.tag || ''].join('|');
+      };
+
+      var normalizeHtmlForCompare = function (html) {
+        return String(html || '').trim();
+      };
+
+      var isPreviewRecordModified = function (record) {
+        if (!record) {
+          return false;
+        }
+
+        return normalizeHtmlForCompare(record.currentHtml) !== normalizeHtmlForCompare(record.originalHtml);
+      };
+
+      var getPreviewDraftCount = function () {
+        return Object.keys(previewEditRecords).reduce(function (count, key) {
+          return count + (isPreviewRecordModified(previewEditRecords[key]) ? 1 : 0);
+        }, 0);
+      };
+
+      var getPreviewDraftStatusLabel = function () {
+        var count = getPreviewDraftCount();
+        if (count === 0) {
+          return '0 brouillon';
+        }
+        if (count === 1) {
+          return '1 brouillon';
+        }
+        return count + ' brouillons';
+      };
+
+      var getPreviewDraftRecordsPayload = function () {
+        return Object.keys(previewEditRecords).map(function (key) {
+          var record = previewEditRecords[key];
+          if (!record) {
+            return null;
+          }
+
+          return {
+            key: key,
+            order: record.item && record.item.order ? record.item.order : 0,
+            selector: record.item && record.item.selector ? record.item.selector : '',
+            originalHtml: record.originalHtml || '',
+            currentHtml: record.currentHtml || ''
+          };
+        }).filter(function (entry) {
+          return !!entry;
+        });
+      };
+
+      var persistPreviewDraftRecords = function () {
+        try {
+          var payload = getPreviewDraftRecordsPayload();
+          if (!payload.length) {
+            localStorage.removeItem(previewDraftStorageKey);
+            return;
+          }
+
+          localStorage.setItem(previewDraftStorageKey, JSON.stringify(payload));
+        } catch (error) {
+          console.warn(error);
+        }
+      };
+
+      var setExportFeedback = function (message) {
+        if (exportFeedback) {
+          exportFeedback.textContent = message || '';
+        }
+      };
+
+      var updateDraftStatus = function () {
+        if (draftStatus) {
+          draftStatus.textContent = getPreviewDraftStatusLabel();
+        }
+
+        if (componentsStatus) {
+          componentsStatus.textContent = (componentsListbox && componentsListbox.options ? componentsListbox.options.length : 0) + ' éléments';
+        }
+      };
+
+      var updatePreviewActionAvailability = function () {
+        var enabled = activeView === 'preview' && activeSourceMode === 'real';
+
+        [previewEditButton, resetAllButton, exportHtmlButton].forEach(function (button) {
+          if (!button) {
+            return;
+          }
+          button.disabled = !enabled;
+        });
+      };
+
+      var formatComponentListLabel = function (item) {
+        var record = item ? previewEditRecords[getSelectedComponentRecordKey(item)] : null;
+        var modified = isPreviewRecordModified(record);
+        return String(item.order).padStart(2, '0') + '. ' + item.selector + (modified ? ' (modifié)' : '');
+      };
+
+      var syncComponentListDraftMarkers = function (items) {
+        if (!componentsListbox || !items || !items.length) {
+          updateDraftStatus();
+          return;
+        }
+
+        Array.prototype.slice.call(componentsListbox.options || []).forEach(function (option, index) {
+          var item = items[index];
+          if (!item) {
+            return;
+          }
+
+          option.textContent = formatComponentListLabel(item);
+          option.dataset.modified = isPreviewRecordModified(previewEditRecords[getSelectedComponentRecordKey(item)]) ? '1' : '0';
+        });
+
+        updateDraftStatus();
+      };
+
+      var escapeSnippet = function (value, maxLength) {
+        var text = String(value || '').trim();
+        if (maxLength && text.length > maxLength) {
+          text = text.slice(0, maxLength) + '...';
+        }
+        return escapeHtml(text);
+      };
+
+      var setSelectedComponentDetail = function (item, record) {
+        return;
+      };
+
+      var getRuntimeInsertPaletteApi = function () {
+        var runtimeWindow = previewFrame && previewFrame.contentWindow;
+
+        if (!runtimeWindow) {
+          return null;
+        }
+
+        try {
+          return runtimeWindow.SuperMarkupEditor || null;
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
+      };
+
+      var normalizeInsertPaletteEntry = function (entry) {
+        if (!entry) {
+          return null;
+        }
+
+        return {
+          name: entry.name || '',
+          category: entry.category || '',
+          label: entry.label || entry.name || '',
+          palette_key: entry.palette_key || '',
+          palette_detail: entry.palette_detail || entry.summary || '',
+          insert_template: entry.insert_template || '',
+          safe_for_beginner: !!entry.safe_for_beginner,
+          warnings: Array.isArray(entry.warnings) ? entry.warnings.slice() : [],
+          required_classes: Array.isArray(entry.required_classes) ? entry.required_classes.slice() : []
+        };
+      };
+
+      var getRuntimeInsertPaletteState = function () {
+        var api = getRuntimeInsertPaletteApi();
+        var state = null;
+        var items = [];
+        var categories = [];
+        var itemsByCategory = {};
+        var isReady = true;
+
+        if (!api) {
+          return null;
+        }
+
+        try {
+          if (typeof api.isInsertPaletteReady === 'function') {
+            isReady = !!api.isInsertPaletteReady();
+          }
+
+          if (typeof api.getInsertPaletteState === 'function') {
+            state = api.getInsertPaletteState();
+          } else if (typeof api.getInsertCatalog === 'function') {
+            state = api.getInsertCatalog();
+          }
+        } catch (error) {
+          console.error(error);
+          state = null;
+        }
+
+        if (!isReady) {
+          return {
+            loading: true,
+            categories: [],
+            items: [],
+            itemsByCategory: {}
+          };
+        }
+
+        if (!state) {
+          return null;
+        }
+
+        items = Array.isArray(state.items) ? state.items : (Array.isArray(state.catalog) ? state.catalog : []);
+        categories = Array.isArray(state.categories) ? state.categories.slice() : [];
+
+        if (!categories.length && Array.isArray(items)) {
+          categories = items.reduce(function (list, entry) {
+            if (entry && entry.category && list.indexOf(entry.category) === -1) {
+              list.push(entry.category);
+            }
+            return list;
+          }, []);
+        }
+
+        items = items.map(normalizeInsertPaletteEntry).filter(Boolean);
+
+        categories.forEach(function (category) {
+          itemsByCategory[category] = items.filter(function (entry) {
+            return entry.category === category;
+          });
+        });
+
+        return {
+          categories: categories,
+          items: items,
+          itemsByCategory: itemsByCategory
+        };
+      };
+
+      var bindRuntimeInsertPaletteEvents = function () {
+        var runtimeWindow = previewFrame && previewFrame.contentWindow;
+
+        if (!runtimeWindow || runtimeInsertPaletteEventTarget === runtimeWindow) {
+          return;
+        }
+
+        if (runtimeInsertPaletteEventTarget && runtimeInsertPaletteEventTarget.removeEventListener) {
+          runtimeInsertPaletteEventTarget.removeEventListener('SuperMarkupEditorInsertPaletteReady', refreshInsertPaletteBridge);
+        }
+
+        runtimeInsertPaletteEventTarget = runtimeWindow;
+
+        if (runtimeInsertPaletteEventTarget.addEventListener) {
+          runtimeInsertPaletteEventTarget.addEventListener('SuperMarkupEditorInsertPaletteReady', refreshInsertPaletteBridge);
+        }
+      };
+
+      var getInsertPaletteItemsForCategory = function (category) {
+        if (!insertPaletteState || !insertPaletteState.itemsByCategory) {
+          return [];
+        }
+
+        return insertPaletteState.itemsByCategory[category] || [];
+      };
+
+      var setInsertPaletteDetail = function (entry) {
+        if (!insertDetail) {
+          return;
+        }
+
+        if (!entry) {
+          insertDetail.textContent = 'Sélectionnez un composant sûr.';
+          return;
+        }
+
+        insertDetail.textContent = entry.label + ' - ' + (entry.palette_detail || entry.summary || '');
+      };
+
+      var syncInsertPaletteCategorySelect = function (categories) {
+        if (!insertCategorySelect) {
+          return;
+        }
+
+        insertCategorySelect.innerHTML = '';
+
+        if (!categories || !categories.length) {
+          var emptyOption = document.createElement('option');
+          emptyOption.value = '';
+          emptyOption.textContent = 'Aucun composant sûr';
+          insertCategorySelect.appendChild(emptyOption);
+          insertCategorySelect.value = '';
+          return;
+        }
+
+        categories.forEach(function (category) {
+          var option = document.createElement('option');
+          option.value = category;
+          option.textContent = category;
+          insertCategorySelect.appendChild(option);
+        });
+
+        if (categories.indexOf(insertPaletteSelectedCategory) === -1) {
+          insertPaletteSelectedCategory = categories[0];
+        }
+
+        insertCategorySelect.value = insertPaletteSelectedCategory;
+      };
+
+      var renderInsertPaletteGrid = function () {
+        if (!insertGrid) {
+          return;
+        }
+
+        var items = getInsertPaletteItemsForCategory(insertPaletteSelectedCategory);
+        insertGrid.innerHTML = '';
+
+        if (!items.length) {
+          var empty = document.createElement('div');
+          empty.className = 'preview-insert-detail';
+          empty.textContent = 'Aucun composant sûr dans cette catégorie.';
+          insertGrid.appendChild(empty);
+          insertPaletteSelectedKey = '';
+          setInsertPaletteDetail(null);
+          return;
+        }
+
+        if (!insertPaletteSelectedKey || !items.some(function (entry) {
+          return entry.palette_key === insertPaletteSelectedKey;
+        })) {
+          insertPaletteSelectedKey = items[0].palette_key;
+        }
+
+        items.forEach(function (entry) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'preview-insert-item';
+          button.textContent = entry.label || entry.name || '';
+          button.title = entry.palette_detail || '';
+          button.dataset.insertKey = entry.palette_key || '';
+          if (entry.category === 'Animation') {
+            button.classList.add('preview-insert-item--class');
+          }
+          if (entry.palette_key === insertPaletteSelectedKey) {
+            button.classList.add('is-selected');
+          }
+          button.addEventListener('click', function () {
+            var api = getRuntimeInsertPaletteApi();
+            if (!api || typeof api.insertCatalogItem !== 'function') {
+              return;
+            }
+
+            insertPaletteSelectedKey = entry.palette_key;
+            setInsertPaletteDetail(entry);
+            renderInsertPaletteGrid();
+            api.insertCatalogItem(entry.palette_key);
+            window.setTimeout(function () {
+              var nextHtml = readEditorHtml();
+              if (typeof nextHtml === 'string') {
+                selectedComponentHtml = nextHtml;
+              }
+            }, 0);
+          });
+          insertGrid.appendChild(button);
+        });
+
+        setInsertPaletteDetail(items.find(function (entry) {
+          return entry.palette_key === insertPaletteSelectedKey;
+        }) || items[0]);
+      };
+
+      var refreshInsertPaletteBridge = function () {
+        insertPaletteState = getRuntimeInsertPaletteState();
+
+        if (!insertPaletteState) {
+          if (insertStatus) {
+            insertStatus.textContent = 'Indisponible';
+          }
+          syncInsertPaletteCategorySelect([]);
+          renderInsertPaletteGrid();
+          return;
+        }
+
+        if (insertPaletteState.loading) {
+          if (insertStatus) {
+            insertStatus.textContent = 'Chargement...';
+          }
+          syncInsertPaletteCategorySelect([]);
+          renderInsertPaletteGrid();
+          return;
+        }
+
+        if (insertStatus) {
+          insertStatus.textContent = String(insertPaletteState.items.length) + ' composants';
+        }
+
+        syncInsertPaletteCategorySelect(insertPaletteState.categories || []);
+        renderInsertPaletteGrid();
+      };
+
+      var copyTextToClipboard = async function (text, successMessage) {
+        var value = String(text || '');
+        if (!value) {
+          setExportFeedback('Rien à copier');
+          return false;
+        }
+
+        var fallbackCopy = function () {
+          var temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', 'readonly');
+          temp.style.position = 'fixed';
+          temp.style.top = '0';
+          temp.style.left = '0';
+          temp.style.opacity = '0';
+          temp.style.pointerEvents = 'none';
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          var copied = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(temp);
+          return !!copied;
+        };
+
+        try {
+          var copied = fallbackCopy();
+
+          if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+              await navigator.clipboard.writeText(value);
+              copied = true;
+            } catch (clipboardError) {
+              copied = false;
+            }
+          }
+
+          if (!copied) {
+            throw new Error('copy command failed');
+          }
+
+          setExportFeedback(successMessage || 'Copié');
+          return true;
+        } catch (error) {
+          console.error(error);
+          setExportFeedback('Erreur copie');
+          return false;
+        }
+      };
+
+      var findSourceElementForRecord = function (doc, record) {
+        if (!doc || !record || !record.item || !record.item.selector) {
+          return null;
+        }
+
+        var matches = Array.prototype.slice.call(doc.querySelectorAll(record.item.selector) || []);
+        if (!matches.length) {
+          return null;
+        }
+
+        var originalHtml = normalizeHtmlForCompare(record.originalHtml || record.item.outerHtml || '');
+        for (var index = 0; index < matches.length; index += 1) {
+          if (normalizeHtmlForCompare(matches[index].outerHTML) === originalHtml) {
+            return matches[index];
+          }
+        }
+
+        var preferredIndex = Math.max(0, (record.item.order || 1) - 1);
+        return matches[Math.min(preferredIndex, matches.length - 1)];
+      };
+
+      var serializeDocumentToHtml = function (doc) {
+        if (!doc || !doc.documentElement) {
+          return '';
+        }
+
+        return '<!doctype html>\n' + doc.documentElement.outerHTML;
+      };
+
+      var buildEditedLevelHtml = function () {
+        var sourceHtml = sourceCache.levels || '';
+        if (!sourceHtml) {
+          return '';
+        }
+
+        var editedHtml = sourceHtml;
+        Object.keys(previewEditRecords).forEach(function (key) {
+          var record = previewEditRecords[key];
+          if (!record || !isPreviewRecordModified(record)) {
+            return;
+          }
+
+          var originalHtml = String(record.originalHtml || (record.item && record.item.outerHtml) || '').trim();
+          var currentHtml = String(record.currentHtml || (record.item && record.item.outerHtml) || '').trim();
+
+          if (originalHtml && currentHtml && editedHtml.indexOf(originalHtml) >= 0) {
+            editedHtml = editedHtml.replace(originalHtml, currentHtml);
+            return;
+          }
+
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(editedHtml, 'text/html');
+          var sourceElement = findSourceElementForRecord(doc, record);
+          if (!sourceElement || !sourceElement.parentNode) {
+            return;
+          }
+
+          var replacement = parsePreviewHtmlElement(record.currentHtml);
+          if (!replacement) {
+            return;
+          }
+
+          sourceElement.parentNode.replaceChild(replacement, sourceElement);
+          editedHtml = serializeDocumentToHtml(doc);
+        });
+
+        return editedHtml;
+      };
+
+      var buildEditedLevelDiff = function () {
+        var chunks = [];
+
+        Object.keys(previewEditRecords).forEach(function (key) {
+          var record = previewEditRecords[key];
+          if (!isPreviewRecordModified(record)) {
+            return;
+          }
+
+          chunks.push([
+            '[' + String(record.item && record.item.order ? record.item.order : 0).padStart(2, '0') + '] ' + ((record.item && record.item.selector) || ''),
+            'ORIGINAL: ' + normalizeHtmlForCompare(record.originalHtml || (record.item && record.item.outerHtml) || ''),
+            'EDITED:   ' + normalizeHtmlForCompare(record.currentHtml || (record.item && record.item.outerHtml) || '')
+          ].join('\n'));
+        });
+
+        return chunks.join('\n\n');
+      };
+
+      var parsePreviewHtmlElement = function (html) {
+        var markup = String(html || '').trim();
+        if (!markup) {
+          return null;
+        }
+
+        var parser = new DOMParser();
+        var doc = parser.parseFromString('<div id="level-editor-poc-preview-edit-root">' + markup + '</div>', 'text/html');
+        var root = doc.body ? doc.body.firstElementChild : null;
+        if (!root) {
+          return null;
+        }
+
+        return root.firstElementChild || null;
+      };
+
+      var clonePreviewRecord = function (item, element) {
+        return {
+          key: item && item.recordKey ? item.recordKey : getSelectedComponentRecordKey(item),
+          item: item,
+          originalHtml: element && element.outerHTML ? element.outerHTML : item.outerHtml || '',
+          currentHtml: element && element.outerHTML ? element.outerHTML : item.outerHtml || '',
+          currentElement: element || null
+        };
+      };
+
+      var getPreviewRecord = function (item) {
+        var key = item && item.recordKey ? item.recordKey : getSelectedComponentRecordKey(item);
+        if (!key) {
+          return null;
+        }
+
+        if (!previewEditRecords[key]) {
+          previewEditRecords[key] = clonePreviewRecord(item, null);
+        }
+
+        return previewEditRecords[key];
+      };
+
+      var resolveRuntimeComponentElement = function (item) {
+        var runtimeRoot = getRuntimeComponentRoot();
+        if (!runtimeRoot || !item || !item.selector) {
+          return null;
+        }
+
+        var record = previewEditRecords[getSelectedComponentRecordKey(item)];
+        if (record && record.currentElement && record.currentElement.isConnected) {
+          return record.currentElement;
+        }
+
+        var matches = Array.prototype.slice.call(runtimeRoot.querySelectorAll(item.selector) || []);
+        if (!matches.length) {
+          return null;
+        }
+
+        if (item.outerHtml) {
+          for (var index = 0; index < matches.length; index += 1) {
+            if (matches[index].outerHTML === item.outerHtml) {
+              return matches[index];
+            }
+          }
+        }
+
+        return matches[0];
+      };
+
+      var findRuntimeElementForRecord = function (item, record) {
+        var runtimeRoot = getRuntimeComponentRoot();
+        if (!runtimeRoot || !record || !record.item || !record.item.selector) {
+          return null;
+        }
+
+        if (record.currentElement && record.currentElement.isConnected) {
+          return record.currentElement;
+        }
+
+        var matches = Array.prototype.slice.call(runtimeRoot.querySelectorAll(record.item.selector) || []);
+        if (!matches.length) {
+          return null;
+        }
+
+        var preferredHtml = normalizeHtmlForCompare(record.currentHtml || record.originalHtml || record.item.outerHtml || '');
+        for (var index = 0; index < matches.length; index += 1) {
+          if (normalizeHtmlForCompare(matches[index].outerHTML) === preferredHtml) {
+            return matches[index];
+          }
+        }
+
+        return matches[Math.max(0, Math.min(matches.length - 1, (record.item.order || 1) - 1))];
+      };
+
+      var storePreviewRecord = function (item, element, nextHtml) {
+        var key = item && item.recordKey ? item.recordKey : getSelectedComponentRecordKey(item);
+        if (!key) {
+          return null;
+        }
+
+        var record = previewEditRecords[key] || clonePreviewRecord(item, element);
+        if (!record.originalHtml) {
+          record.originalHtml = element && element.outerHTML ? element.outerHTML : item.outerHtml || '';
+        }
+        record.item = item;
+        record.currentElement = element || record.currentElement || null;
+        if (typeof nextHtml === 'string') {
+          record.currentHtml = nextHtml;
+        }
+        previewEditRecords[key] = record;
+        if (componentRuntimeKeyMap && element) {
+          componentRuntimeKeyMap.set(element, key);
+        }
+        return record;
+      };
+
+      var readEditorHtml = function () {
+        var editor = getRuntimeEditorElement();
+        if (editor) {
+          var runtimeValue = editor.value || editor.getAttribute('value') || '';
+
+          if (debugEditorProxy && debugEditorProxy.value !== runtimeValue) {
+            debugEditorProxy.value = runtimeValue;
+          }
+
+          try {
+            if (runtimeValue) {
+              localStorage.setItem(selectedComponentStorageKey, runtimeValue);
+            } else {
+              localStorage.removeItem(selectedComponentStorageKey);
+            }
+          } catch (storageError) {
+            console.warn(storageError);
+          }
+
+          return runtimeValue;
+        }
+
+        if (debugEditorProxy) {
+          return debugEditorProxy.value || debugEditorProxy.textContent || debugEditorProxy.getAttribute('data-html') || '';
+        }
+
+        return '';
+      };
+
+      var applyPreviewHtmlToRuntimeElement = function (item, html) {
+        if (!item) {
+          return null;
+        }
+
+        var record = getPreviewRecord(item);
+        if (record) {
+          record.currentHtml = html;
+        }
+
+        storePreviewRecord(item, record && record.currentElement ? record.currentElement : null, html);
+        persistPreviewDraftRecords();
+        return record;
+      };
+
+      var restorePreviewRecord = function (item, record) {
+        if (!item || !record || !record.originalHtml) {
+          return null;
+        }
+
+        record.currentHtml = record.originalHtml;
+
+        storePreviewRecord(item, record.currentElement || null, record.originalHtml);
+        persistPreviewDraftRecords();
+        return record;
+      };
+
+      var clearAllPreviewEdits = function () {
+        previewEditRecords = Object.create(null);
+        persistPreviewDraftRecords();
+      };
+
+      var describeComponent = function (element) {
+        var tag = element.tagName ? element.tagName.toLowerCase() : '';
+        var id = element.id ? '#' + element.id : '';
+        var classes = element.classList && element.classList.length ? '.' + Array.prototype.slice.call(element.classList).join('.') : '';
+        var selector = tag + id + classes;
+        var style = element.getAttribute('style') || '';
+        var outerHtml = element.outerHTML || '';
+        var description = 'Composant du niveau';
+
+        if (element.id === 'goal') {
+          description = 'Objectif du niveau';
+        } else if (element.classList && element.classList.contains('hint')) {
+          description = 'Bulle de hint';
+        } else if (element.classList && element.classList.contains('wall')) {
+          description = 'Mur';
+        } else if (element.classList && element.classList.contains('water')) {
+          description = 'Eau / zone létale';
+        } else if (element.classList && element.classList.contains('deathfield')) {
+          description = 'Zone létale';
+        } else if (element.classList && (element.classList.contains('platform') || element.classList.contains('levelplatform'))) {
+          description = 'Plateforme';
+        }
+
+        return {
+          order: 0,
+          tag: tag,
+          id: element.id || '',
+          classes: Array.prototype.slice.call(element.classList || []),
+          inlineStyle: style,
+          selector: selector,
+          outerHtml: outerHtml,
+          description: description
+        };
+      };
+
+      var getComponentRoot = function () {
+        return stage.querySelector('.levels') || stage.firstElementChild || stage;
+      };
+
+      var collectComponents = function () {
+        if (activeSourceMode === 'real') {
+          var liveComponents = collectComponentsFromRoot(getRuntimeComponentRoot());
+
+          if (liveComponents.length) {
+            runtimeComponentsCache = liveComponents.slice();
+            return liveComponents;
+          }
+
+          return runtimeComponentsCache.slice();
+        }
+
+        return collectComponentsFromRoot(getComponentRoot());
+      };
+
+      var renderComponentList = function (items) {
+        if (!componentsListbox || !componentsStatus) {
+          return;
+        }
+
+        clearHighlightedComponent();
+        componentsListbox.innerHTML = '';
+
+        if (!items.length) {
+          componentsStatus.textContent = '0 composants';
+          var emptyOption = document.createElement('option');
+          emptyOption.value = '';
+          emptyOption.textContent = 'Aucun composant détecté';
+          componentsListbox.appendChild(emptyOption);
+          selectedComponentHtml = '';
+          highlightedComponentItem = null;
+          applySelectedComponentToEditor('');
+          updateDraftStatus();
+          return;
+        }
+
+        componentsStatus.textContent = items.length + ' composants';
+
+        items.forEach(function (item) {
+          var option = document.createElement('option');
+          option.value = item.selector;
+          option.textContent = formatComponentListLabel(item);
+          option.title = [
+            'Ordre DOM: ' + item.order,
+            'Tag: ' + item.tag,
+            'ID: ' + (item.id || '(aucun)'),
+            'Classes: ' + (item.classes.length ? item.classes.join(' ') : '(aucune)'),
+            'Style inline: ' + (item.inlineStyle || '(aucun)'),
+            'Description: ' + item.description
+          ].join('\n');
+          option.dataset.order = String(item.order);
+          option.dataset.selector = item.selector;
+          option.dataset.description = item.description;
+          option.dataset.inlineStyle = item.inlineStyle;
+          option.dataset.outerHtml = item.outerHtml;
+          option.dataset.recordKey = getSelectedComponentRecordKey(item);
+          option.dataset.baseLabel = String(item.order).padStart(2, '0') + '. ' + item.selector;
+          componentsListbox.appendChild(option);
+        });
+
+        var initialIndex = Math.max(0, items.findIndex(function (item) {
+          return item.outerHtml && item.outerHtml === selectedComponentHtml;
+        }));
+        if (initialIndex < 0) {
+          initialIndex = 0;
+        }
+
+        var initialItem = items[initialIndex];
+        var initialRecord = initialItem ? getPreviewRecord(initialItem) : null;
+        var initialHtml = initialRecord && initialRecord.currentHtml ? initialRecord.currentHtml : (initialItem ? initialItem.outerHtml || '' : '');
+
+        componentsListbox.selectedIndex = initialIndex;
+        setSelectedComponentDetail(initialItem, initialRecord);
+        selectedComponentHtml = initialHtml;
+        highlightedComponentItem = null;
+        lastSelectedComponentIndex = initialIndex;
+        applySelectedComponentToEditor(selectedComponentHtml);
+        highlightComponentByItem(initialItem, initialRecord && initialRecord.currentElement ? initialRecord.currentElement : resolveRuntimeComponentElement(initialItem));
+        syncComponentListDraftMarkers(items);
+      };
+
+      var formatComponentDetail = function (item) {
+        return [
+          'Ordre DOM: ' + item.order,
+          'Sélecteur: ' + item.selector,
+          'Tag: ' + item.tag,
+          'ID: ' + (item.id || '(aucun)'),
+          'Classes: ' + (item.classes.length ? item.classes.join(' ') : '(aucune)'),
+          'Style inline: ' + (item.inlineStyle || '(aucun)'),
+          'Description: ' + item.description
+        ].join('\n');
+      };
+
+      var refreshComponents = function () {
+        clearAllPreviewEdits();
+        clearHighlightedComponent();
+        highlightedComponentItem = null;
+        var components = collectComponents();
+        renderComponentList(components);
+      };
+
+      var previewEditSelectedComponent = function () {
+        var item = getSelectedComponentItem();
+        var editorHtml = readEditorHtml();
+
+        if (!item) {
+          return;
+        }
+
+        var record = getPreviewRecord(item);
+        if (record && !record.originalHtml) {
+          record.originalHtml = item.outerHtml || '';
+        }
+
+        var appliedElement = applyPreviewHtmlToRuntimeElement(item, editorHtml);
+        if (!appliedElement) {
+          return;
+        }
+
+        selectedComponentHtml = editorHtml;
+        setSelectedComponentDetail(item, getPreviewRecord(item));
+        applySelectedComponentToEditor(editorHtml);
+        highlightComponentByItem(item, appliedElement);
+        syncComponentListDraftMarkers(collectComponents());
+      };
+
+      var resetSelectedPreviewEdit = function () {
+        var item = getSelectedComponentItem();
+        if (!item) {
+          return;
+        }
+
+        var record = previewEditRecords[getSelectedComponentRecordKey(item)];
+        if (!record) {
+          selectedComponentHtml = item.outerHtml || '';
+          applySelectedComponentToEditor(selectedComponentHtml);
+          highlightComponentByItem(item, resolveRuntimeComponentElement(item));
+          setSelectedComponentDetail(item, null);
+          syncComponentListDraftMarkers(collectComponents());
+          return;
+        }
+
+        var restoredElement = restorePreviewRecord(item, record);
+        if (!restoredElement) {
+          return;
+        }
+
+        selectedComponentHtml = record.originalHtml || item.outerHtml || '';
+        applySelectedComponentToEditor(selectedComponentHtml);
+        highlightComponentByItem(item, restoredElement);
+        setSelectedComponentDetail(item, record);
+        syncComponentListDraftMarkers(collectComponents());
+      };
+
+      var resetAllPreviewEditsAndRefresh = function () {
+        clearAllPreviewEdits();
+        selectedComponentHtml = '';
+        setExportFeedback('');
+        refreshComponents();
+      };
+
+      var copyEditedLevelHtml = async function () {
+        var editedHtml = buildEditedLevelHtml();
+        if (!editedHtml) {
+          setExportFeedback('Rien à exporter');
+          return;
+        }
+
+        await copyTextToClipboard(editedHtml, 'HTML de niveau copié');
+      };
+
+      var copyEditedLevelDiff = async function () {
+        var diffText = buildEditedLevelDiff();
+        if (!diffText) {
+          diffText = 'Aucun brouillon';
+        }
+
+        await copyTextToClipboard(diffText, 'Diff copié');
+      };
+
+      var getGameRuntimeDocument = function () {
+        if (!previewFrame) {
+          return null;
+        }
+
+        try {
+          return previewFrame.contentDocument || (previewFrame.contentWindow && previewFrame.contentWindow.document) || null;
+        } catch (error) {
+          return null;
+        }
+      };
+
+      var getRuntimeComponentRoot = function () {
+        var runtimeDoc = getGameRuntimeDocument();
+        if (!runtimeDoc) {
+          return null;
+        }
+
+        return runtimeDoc.querySelector('.game-window') || runtimeDoc.body || runtimeDoc.documentElement || null;
+      };
+
+      var collectComponentsFromRoot = function (root) {
+        var result = [];
+
+        if (!root || !root.children) {
+          return result;
+        }
+
+        Array.prototype.slice.call(root.children).forEach(function (element, index) {
+          var matchesAllowedSelector = componentScanSelectors.some(function (selector) {
+            try {
+              return element.matches(selector);
+            } catch (error) {
+              return false;
+            }
+          });
+          var hasUsefulIdentity = !!(element.id || (element.classList && element.classList.length));
+
+          if (!matchesAllowedSelector && !hasUsefulIdentity) {
+            return;
+          }
+
+          var metadata = describeComponent(element);
+          metadata.order = index + 1;
+          if (componentRuntimeKeyMap) {
+            var cachedKey = componentRuntimeKeyMap.get(element);
+            if (!cachedKey) {
+              cachedKey = 'component:' + nextComponentRuntimeKey++;
+              componentRuntimeKeyMap.set(element, cachedKey);
+            }
+            metadata.recordKey = cachedKey;
+          } else {
+            metadata.recordKey = getSelectedComponentRecordKey(metadata);
+          }
+          result.push(metadata);
+        });
+
+        return result;
+      };
+
+      var clearHighlightedComponent = function () {
+        if (highlightedComponentElement && highlightedComponentElement.classList) {
+          highlightedComponentElement.classList.remove('level-editor-poc-selected-component');
+        }
+
+        highlightedComponentElement = null;
+        highlightedComponentItem = null;
+        highlightedComponentLiveElement = null;
+
+        if (highlightLayer && highlightLayer.parentNode) {
+          highlightLayer.parentNode.removeChild(highlightLayer);
+        }
+
+        highlightLayer = null;
+      };
+
+      var parseInlineStyleMetrics = function (styleText) {
+        var style = String(styleText || '');
+        var metrics = {};
+        var regex = /(left|top|bottom|width|height)\s*:\s*(-?\d+(?:\.\d+)?)px/gi;
+        var match = null;
+
+        while ((match = regex.exec(style))) {
+          metrics[match[1].toLowerCase()] = parseFloat(match[2]);
+        }
+
+        return metrics;
+      };
+
+      var getComponentHighlightBox = function (item, liveElement) {
+        var styleText = '';
+        if (liveElement && liveElement.getAttribute) {
+          styleText = liveElement.getAttribute('style') || '';
+        }
+        if (!styleText && item && item.inlineStyle) {
+          styleText = item.inlineStyle;
+        }
+
+        var metrics = parseInlineStyleMetrics(styleText);
+        var width = metrics.width;
+        var height = metrics.height;
+
+        if (!width || width < 16) {
+          if (item && item.classes && item.classes.indexOf('hint') >= 0) {
+            width = 360;
+          } else if (item && item.classes && item.classes.indexOf('goal') >= 0) {
+            width = 48;
+          } else if (item && item.classes && (item.classes.indexOf('platform') >= 0 || item.classes.indexOf('levelplatform') >= 0)) {
+            width = 120;
+          } else if (item && item.classes && item.classes.indexOf('wall') >= 0) {
+            width = 120;
+          } else {
+            width = 64;
+          }
+        }
+
+        if (!height || height < 16) {
+          if (item && item.classes && item.classes.indexOf('hint') >= 0) {
+            height = 96;
+          } else if (item && item.classes && item.classes.indexOf('goal') >= 0) {
+            height = 48;
+          } else if (item && item.classes && (item.classes.indexOf('platform') >= 0 || item.classes.indexOf('levelplatform') >= 0)) {
+            height = 20;
+          } else if (item && item.classes && item.classes.indexOf('wall') >= 0) {
+            height = metrics.height && metrics.height > 16 ? metrics.height : 64;
+          } else {
+            height = 64;
+          }
+        }
+
+        var left = metrics.left;
+        var top = metrics.top;
+        var bottom = metrics.bottom;
+        var stageWidth = 960;
+        var stageHeight = 540;
+
+        if (activeSourceMode === 'real') {
+          if (typeof left !== 'number') {
+            left = 24;
+          }
+
+          if (typeof top === 'number') {
+            // keep top
+          } else if (typeof bottom === 'number') {
+            top = Math.max(0, stageHeight - bottom - height);
+          } else {
+            top = 24;
+          }
+        }
+
+        if (typeof left !== 'number') {
+          left = 24;
+        }
+
+        if (typeof top !== 'number') {
+          top = 24;
+        }
+
+        return {
+          left: left,
+          top: top,
+          width: width,
+          height: height,
+          stageWidth: stageWidth,
+          stageHeight: stageHeight
+        };
+      };
+
+      var ensureHighlightLayer = function () {
+        if (!stage) {
+          return null;
+        }
+
+        if (highlightLayer && highlightLayer.parentNode === stage) {
+          return highlightLayer;
+        }
+
+        highlightLayer = document.createElement('div');
+        highlightLayer.className = 'preview-highlight-layer';
+        stage.appendChild(highlightLayer);
+        return highlightLayer;
+      };
+
+      var highlightComponentByItem = function (item, liveElement) {
+        clearHighlightedComponent();
+        highlightedComponentItem = item || null;
+        highlightedComponentLiveElement = liveElement || null;
+
+        if (!item || activeSourceMode !== 'real') {
+          return;
+        }
+
+        var layer = ensureHighlightLayer();
+        var box = getComponentHighlightBox(item, liveElement);
+        var marker = document.createElement('div');
+        var label = document.createElement('div');
+
+        marker.className = 'preview-highlight-box';
+        marker.style.left = box.left + 'px';
+        marker.style.top = box.top + 'px';
+        marker.style.width = box.width + 'px';
+        marker.style.height = box.height + 'px';
+
+        label.className = 'preview-highlight-label';
+        label.textContent = item.selector || item.description || 'Composant';
+
+        marker.appendChild(label);
+        layer.appendChild(marker);
+      };
+
+      var applySelectedComponentToEditor = function (html) {
+        var nextHtml = html || '';
+
+        selectedComponentHtml = nextHtml;
+
+        try {
+          if (nextHtml) {
+            localStorage.setItem(selectedComponentStorageKey, nextHtml);
+          } else {
+            localStorage.removeItem(selectedComponentStorageKey);
+          }
+        } catch (storageError) {
+          console.warn(storageError);
+        }
+
+        var runtimeDoc = getGameRuntimeDocument();
+        if (!runtimeDoc) {
+          return;
+        }
+
+        var commandHint = runtimeDoc.querySelector('.command-hint');
+        var editor = runtimeDoc.querySelector('textarea');
+
+        if (commandHint) {
+          commandHint.textContent = 'Edit';
+        }
+
+        if (editor) {
+          editor.value = nextHtml;
+          editor.setAttribute('value', nextHtml);
+        }
+
+        if (debugEditorProxy) {
+          debugEditorProxy.value = nextHtml;
+        }
+      };
+
+      var readRuntimeComponentsFromStorage = function () {
+        try {
+          var stored = localStorage.getItem(runtimeComponentsStorageKey);
+          if (!stored) {
+            return [];
+          }
+          var parsed = JSON.parse(stored);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+          return [];
+        }
+      };
+
+      var selectComponentByIndex = function (index) {
+        var components = collectComponents();
+        if (!components.length || index < 0 || index >= components.length) {
+          return;
+        }
+
+        var item = components[index];
+        var record = getPreviewRecord(item);
+        selectedComponentHtml = record && record.currentHtml ? record.currentHtml : (item.outerHtml || '');
+        componentsListbox.selectedIndex = index;
+        setSelectedComponentDetail(item, record);
+        applySelectedComponentToEditor(selectedComponentHtml);
+        highlightComponentByItem(item, record && record.currentElement ? record.currentElement : resolveRuntimeComponentElement(item));
+        syncComponentListDraftMarkers(components);
+      };
+
+      var loadText = function (url, targetEl, emptyLabel, cacheKey) {
         return fetch(url)
           .then(function (response) {
             if (!response.ok) {
@@ -274,21 +1994,144 @@
             return response.text();
           })
           .then(function (text) {
-            sourceCache[url.indexOf('editable_level_sample.json') !== -1 ? 'json' : url.indexOf('sample_level.html') !== -1 ? 'html' : 'css'] = text;
+            if (cacheKey) {
+              sourceCache[cacheKey] = text;
+            }
             targetEl.classList.remove('is-empty');
             targetEl.innerHTML = escapeHtml(text);
             if (!text.trim()) {
               targetEl.classList.add('is-empty');
               targetEl.textContent = emptyLabel;
             }
+            if (cacheKey === 'html' && htmlCode) {
+              htmlCode.classList.remove('is-empty');
+              htmlCode.innerHTML = escapeHtml(text);
+              if (!text.trim()) {
+                htmlCode.classList.add('is-empty');
+                htmlCode.textContent = emptyLabel;
+              }
+            }
             return text;
           })
           .catch(function (error) {
             targetEl.classList.add('is-empty');
             targetEl.textContent = 'Erreur de chargement: ' + error.message;
+            if (cacheKey === 'html' && htmlCode) {
+              htmlCode.classList.add('is-empty');
+              htmlCode.textContent = 'Erreur de chargement: ' + error.message;
+            }
             console.error(error);
             return '';
           });
+      };
+
+      var buildRealGameUrl = function (levelNumber) {
+        return '../../game.html?level=' + encodeURIComponent(levelNumber) + '&debugPreview=1&v=level-editor-poc-20260612-edit-bag-sync';
+      };
+
+      var renderRealGamePreview = function (levelNumber) {
+        stage.innerHTML = [
+          '<iframe',
+          ' class="preview-game-frame"',
+          ' title="Super Markup World - real game render"',
+          ' src="' + buildRealGameUrl(levelNumber) + '"',
+          '></iframe>'
+        ].join('');
+
+        previewFrame = stage.querySelector('iframe');
+
+        if (previewFrame) {
+          previewFrame.addEventListener('load', function () {
+            bindRuntimeInsertPaletteEvents();
+            applySelectedComponentToEditor(selectedComponentHtml);
+            runtimeComponentsCache = readRuntimeComponentsFromStorage();
+            refreshInsertPaletteBridge();
+            refreshComponents();
+            window.setTimeout(refreshComponents, 250);
+          });
+        }
+
+        window.setTimeout(function () {
+          bindRuntimeInsertPaletteEvents();
+          applySelectedComponentToEditor(selectedComponentHtml);
+          runtimeComponentsCache = readRuntimeComponentsFromStorage();
+          refreshInsertPaletteBridge();
+          refreshComponents();
+        }, 1000);
+      };
+
+      var getCurrentSource = function () {
+        return sourceConfigs[activeSourceMode] || sourceConfigs.sample;
+      };
+
+      var loadSourceBundle = function () {
+        var bundle = getCurrentSource();
+        var realGameMode = activeSourceMode === 'real';
+        sourceBadge.textContent = bundle.label;
+        previewEditRecords = Object.create(null);
+        selectedComponentHtml = '';
+        setExportFeedback('');
+        if (runtimeInsertPaletteEventTarget && runtimeInsertPaletteEventTarget.removeEventListener) {
+          runtimeInsertPaletteEventTarget.removeEventListener('SuperMarkupEditorInsertPaletteReady', refreshInsertPaletteBridge);
+        }
+        runtimeInsertPaletteEventTarget = null;
+        sourceCache = {
+          json: '',
+          html: '',
+          css: '',
+          levels: ''
+        };
+
+        stage.innerHTML = '<div class="preview-stage-placeholder">Chargement du niveau généré...</div>';
+        jsonCode.textContent = 'Chargement du JSON...';
+        jsonCode.classList.add('is-empty');
+        htmlCode.textContent = 'Chargement du HTML...';
+        htmlCode.classList.add('is-empty');
+        cssCode.textContent = 'Chargement du CSS...';
+        cssCode.classList.add('is-empty');
+        levelsCode.textContent = 'Chargement du Levels HTML...';
+        levelsCode.classList.add('is-empty');
+
+        fetch(bundle.files.html + cacheBust)
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('Impossible de charger ' + bundle.files.html);
+            }
+            return response.text();
+          })
+          .then(function (html) {
+            var parser = new DOMParser();
+            var doc = parser.parseFromString(html, 'text/html');
+            var bodyContent = doc.body ? doc.body.innerHTML : '';
+
+            if (realGameMode) {
+              renderRealGamePreview(bundle.level || 6);
+            } else {
+              stage.innerHTML = bodyContent || '<div class="preview-stage-placeholder">Aucun contenu à afficher.</div>';
+              previewFrame = null;
+              window.setTimeout(refreshComponents, 0);
+            }
+          })
+          .catch(function (error) {
+            stage.innerHTML = '<div class="preview-stage-placeholder">Erreur de chargement: ' + error.message + '</div>';
+            console.error(error);
+          });
+
+        loadText(bundle.files.json + cacheBust, jsonCode, 'Aucun JSON à afficher.', 'json');
+        loadText(bundle.files.html + cacheBust, htmlCode, 'Aucun HTML à afficher.', 'html');
+        loadText(bundle.files.css + cacheBust, cssCode, 'Aucun CSS à afficher.', 'css');
+        loadText(bundle.files.levels + cacheBust, levelsCode, 'Aucun Levels HTML à afficher.', 'levels');
+        refreshInsertPaletteBridge();
+        updateDraftStatus();
+        updatePreviewActionAvailability();
+      };
+
+      var setSourceMode = function (mode) {
+        activeSourceMode = sourceConfigs[mode] ? mode : 'sample';
+        if (sourceSelect.value !== activeSourceMode) {
+          sourceSelect.value = activeSourceMode;
+        }
+        loadSourceBundle();
       };
 
       var setCopyFeedback = function (message) {
@@ -304,22 +2147,38 @@
           return;
         }
 
+        var fallbackCopy = function () {
+          var temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', 'readonly');
+          temp.style.position = 'fixed';
+          temp.style.top = '0';
+          temp.style.left = '0';
+          temp.style.opacity = '0';
+          temp.style.pointerEvents = 'none';
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          var copied = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(temp);
+          return !!copied;
+        };
+
         try {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            await navigator.clipboard.writeText(text);
-          } else {
-            var temp = document.createElement('textarea');
-            temp.value = text;
-            temp.setAttribute('readonly', 'readonly');
-            temp.style.position = 'fixed';
-            temp.style.left = '-9999px';
-            document.body.appendChild(temp);
-            temp.select();
-            var copied = document.execCommand && document.execCommand('copy');
-            document.body.removeChild(temp);
-            if (!copied) {
-              throw new Error('copy command failed');
+          var copied = fallbackCopy();
+
+          if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            } catch (clipboardError) {
+              copied = false;
             }
+          }
+
+          if (!copied) {
+            throw new Error('copy command failed');
           }
           setCopyFeedback('Copié');
         } catch (error) {
@@ -334,6 +2193,89 @@
         });
       });
 
+      sourceSelect.addEventListener('change', function () {
+        setSourceMode(sourceSelect.value);
+      });
+
+      window.addEventListener('storage', function (event) {
+        if (!event || event.key !== runtimeComponentsStorageKey) {
+          return;
+        }
+
+        runtimeComponentsCache = readRuntimeComponentsFromStorage();
+
+        if (activeSourceMode === 'real' && activeView === 'preview') {
+          renderComponentList(runtimeComponentsCache);
+        }
+
+        updateDraftStatus();
+        setExportFeedback('');
+      });
+
+      componentsRefreshButton.addEventListener('click', function () {
+        resetAllPreviewEditsAndRefresh();
+      });
+
+      if (previewEditButton) {
+        previewEditButton.addEventListener('click', function () {
+          previewEditSelectedComponent();
+        });
+      }
+
+      if (resetAllButton) {
+        resetAllButton.addEventListener('click', function () {
+          resetAllPreviewEditsAndRefresh();
+        });
+      }
+
+      if (exportHtmlButton) {
+        exportHtmlButton.addEventListener('click', async function () {
+          await copyEditedLevelHtml();
+        });
+      }
+
+      if (debugEditorProxy) {
+        var syncDebugEditorProxy = function () {
+          var nextHtml = debugEditorProxy.value || debugEditorProxy.textContent || debugEditorProxy.getAttribute('data-html') || '';
+          applySelectedComponentToEditor(nextHtml);
+          selectedComponentHtml = nextHtml;
+        };
+
+        if (window.MutationObserver) {
+          var proxyObserver = new MutationObserver(syncDebugEditorProxy);
+          proxyObserver.observe(debugEditorProxy, {
+            childList: true,
+            characterData: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['data-html']
+          });
+        }
+        syncDebugEditorProxy();
+        debugEditorProxy.addEventListener('input', syncDebugEditorProxy);
+        debugEditorProxy.addEventListener('change', syncDebugEditorProxy);
+      }
+
+      componentsListbox.addEventListener('change', function () {
+        var selectedIndex = componentsListbox.selectedIndex;
+        selectComponentByIndex(selectedIndex);
+      });
+
+      window.setInterval(function () {
+        if (activeView !== 'preview' || activeSourceMode !== 'real' || !componentsListbox) {
+          return;
+        }
+
+        if (componentsListbox.selectedIndex !== lastSelectedComponentIndex) {
+          lastSelectedComponentIndex = componentsListbox.selectedIndex;
+          selectComponentByIndex(componentsListbox.selectedIndex);
+        }
+      }, 150);
+
+      window.addEventListener('resize', function () {
+        // The iframe sizes with CSS; do not reload the real game on resize.
+      });
+
       copyButton.addEventListener('click', async function () {
         if (copyButton.disabled) {
           setCopyFeedback('Rien à copier');
@@ -342,29 +2284,40 @@
         await copyActiveSource();
       });
 
+      window.__SMW_LEVEL_EDITOR_POC__ = {
+        setEditorHtml: function (html) {
+          applySelectedComponentToEditor(String(html || ''));
+        },
+        previewEditSelectedComponent: function () {
+          previewEditSelectedComponent();
+        },
+        resetSelectedPreviewEdit: function () {
+          resetSelectedPreviewEdit();
+        },
+        resetAllPreviewEditsAndRefresh: function () {
+          resetAllPreviewEditsAndRefresh();
+        },
+        copyEditedLevelHtml: function () {
+          return copyEditedLevelHtml();
+        },
+        copyEditedLevelDiff: function () {
+          return copyEditedLevelDiff();
+        },
+        getDraftStatus: function () {
+          return getPreviewDraftStatusLabel();
+        },
+        getSelectedComponentHtml: function () {
+          return selectedComponentHtml;
+        }
+      };
+
       setActiveView('preview');
-
-      fetch('./output/sample_level.html')
-        .then(function (response) {
-          if (!response.ok) {
-            throw new Error('Impossible de charger sample_level.html');
-          }
-          return response.text();
-        })
-        .then(function (html) {
-          var parser = new DOMParser();
-          var doc = parser.parseFromString(html, 'text/html');
-          var bodyContent = doc.body ? doc.body.innerHTML : '';
-          stage.innerHTML = bodyContent || '<div class="preview-stage-placeholder">Aucun contenu à afficher.</div>';
-        })
-        .catch(function (error) {
-          stage.innerHTML = '<div class="preview-stage-placeholder">Erreur de chargement: ' + error.message + '</div>';
-          console.error(error);
-        });
-
-      loadText('./editable_level_sample.json', jsonCode, 'Aucun JSON à afficher.');
-      loadText('./output/sample_level.html', htmlCode, 'Aucun HTML à afficher.');
-      loadText('./output/sample_level.css', cssCode, 'Aucun CSS à afficher.');
+      setSourceMode('real');
+      runtimeComponentsCache = readRuntimeComponentsFromStorage();
+      if (activeSourceMode === 'real' && activeView === 'preview') {
+        renderComponentList(runtimeComponentsCache);
+      }
+      applySelectedComponentToEditor(selectedComponentHtml);
     }());
   </script>
 </body>
