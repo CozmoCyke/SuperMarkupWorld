@@ -20,7 +20,6 @@ $(document).ready(function () {
         htmlcommandSelectionEnd = null,
         debugLevelPanelEl = null,
         debugLevelSelectEl = null,
-        debugLevelPocButtonEl = null,
         debugAxesOverlayEl = null,
         debugAxesAxisXEl = null,
         debugAxesAxisYEl = null,
@@ -258,7 +257,7 @@ $(document).ready(function () {
             };
         }
 
-        if (targetEl.closest('#debug-level-panel, #debug-level-select, #debug-level-load, #debug-level-poc-open').length) {
+        if (targetEl.closest('#debug-level-panel, #debug-level-select, #debug-level-load').length) {
             return null;
         }
 
@@ -621,55 +620,6 @@ $(document).ready(function () {
         renderInsertPaletteGrid();
     };
 
-    var insertCatalogItem = function (paletteKey) {
-        var entry = findInsertPaletteItemByKey(paletteKey);
-
-        if (!entry || !entry.insert_template) {
-            return false;
-        }
-
-        return insertBackpackText(entry.insert_template);
-    };
-
-    var getInsertCatalogApi = function () {
-        return getInsertPaletteState();
-    };
-
-    var notifyInsertPaletteChanged = function () {
-        var event;
-
-        if (typeof window.CustomEvent === 'function') {
-            event = new CustomEvent('SuperMarkupEditorInsertPaletteReady', {
-                detail: getInsertPaletteState()
-            });
-        } else {
-            event = document.createEvent('CustomEvent');
-            event.initCustomEvent('SuperMarkupEditorInsertPaletteReady', true, true, getInsertPaletteState());
-        }
-
-        window.dispatchEvent(event);
-    };
-
-    window.SuperMarkupEditor = window.SuperMarkupEditor || {};
-    window.SuperMarkupEditor.getInsertCatalog = function () {
-        return getInsertCatalogApi();
-    };
-    window.SuperMarkupEditor.getInsertCategories = function () {
-        return getInsertPaletteState().categories.slice();
-    };
-    window.SuperMarkupEditor.getInsertItems = function () {
-        return getInsertPaletteState().items.slice();
-    };
-    window.SuperMarkupEditor.insertCatalogItem = function (paletteKey) {
-        return insertCatalogItem(paletteKey);
-    };
-    window.SuperMarkupEditor.getInsertPaletteState = function () {
-        return getInsertPaletteState();
-    };
-    window.SuperMarkupEditor.isInsertPaletteReady = function () {
-        return insertPaletteCatalog.length > 0;
-    };
-
     var loadInsertPaletteCatalog = function () {
         if (insertPaletteLoadPromise) {
             return insertPaletteLoadPromise;
@@ -679,7 +629,6 @@ $(document).ready(function () {
             .done(function (catalog) {
                 insertPaletteCatalog = Array.isArray(catalog) ? catalog.map(normalizeInsertPaletteEntry).filter(Boolean) : [];
                 renderInsertPalette();
-                notifyInsertPaletteChanged();
             })
             .fail(function () {
                 insertPaletteCatalog = [];
@@ -688,7 +637,6 @@ $(document).ready(function () {
                 if (insertPaletteGridEl && insertPaletteGridEl.length) {
                     insertPaletteGridEl.empty().append($('<div class="insert-palette-detail"></div>').text('Catalogue indisponible.'));
                 }
-                notifyInsertPaletteChanged();
             });
 
         return insertPaletteLoadPromise;
@@ -802,7 +750,7 @@ $(document).ready(function () {
 
     var isInterfaceTarget = function (target) {
         return $(target).closest(
-            '.command-window, .tooltip, .debug-axes-overlay, #debug-axes-overlay, .debug-axes-axis, .debug-axes-axis-line, .debug-axes-coordinate-label, .debug-axes-coordinate-x, .debug-axes-coordinate-y, #story, #endstory, #speech-bubble, #restart-button, #htmlcommand, #update, #backpack-actions, #backpack-copy-id, #backpack-copy-class, #backpack-copy-tag, #backpack-copy-css, #backpack-copy-x, #backpack-copy-y, #backpack-copy-xy, #debug-level-panel, #debug-level-select, #debug-level-load, #debug-level-poc-open'
+            '.command-window, .tooltip, .debug-axes-overlay, #debug-axes-overlay, .debug-axes-axis, .debug-axes-axis-line, .debug-axes-coordinate-label, .debug-axes-coordinate-x, .debug-axes-coordinate-y, #story, #endstory, #speech-bubble, #restart-button, #htmlcommand, #update, #backpack-actions, #backpack-copy-id, #backpack-copy-class, #backpack-copy-tag, #backpack-copy-css, #backpack-copy-x, #backpack-copy-y, #backpack-copy-xy, #debug-level-panel, #debug-level-select, #debug-level-load'
         ).length > 0;
     };
 
@@ -1413,18 +1361,6 @@ $(document).ready(function () {
 
     $("#debug-level-load").click(function () {
         loadDebugLevel();
-    });
-
-    debugLevelPocButtonEl = $('#debug-level-poc-open');
-
-    if (!debugLevelPocButtonEl.length && debugLevelPanelEl && debugLevelPanelEl.length) {
-        debugLevelPocButtonEl = $('<button id="debug-level-poc-open" class="btn debug-level-load debug-level-poc-open" type="button" title="Ouvrir la preview isolée du Level Editor">Level Editor POC</button>');
-        debugLevelPanelEl.find('.debug-level-row').append(debugLevelPocButtonEl);
-    }
-
-    $(document).on('click', '#debug-level-poc-open', function (event) {
-        event.preventDefault();
-        window.open('tools/level-editor-poc/preview.html', '_blank', 'noopener');
     });
 
     $(document).on('keydown', function (event) {

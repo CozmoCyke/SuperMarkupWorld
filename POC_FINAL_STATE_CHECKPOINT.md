@@ -3,6 +3,10 @@
 This document captures the repository state that is being archived as the final
 experimental level-editor POC snapshot before the approach is retired.
 
+Later cleanup work removed the active POC entry points from the main runtime,
+but this checkpoint remains the preserved historical reference for the archived
+snapshot.
+
 ## What this checkpoint preserves
 
 - The real game runtime editor UI.
@@ -50,4 +54,3 @@ experimental level-editor POC snapshot before the approach is retired.
 - The repository may contain additional in-progress or exploratory files, but
   this archive specifically preserves the final state needed to understand and
   reproduce the editor bridge work.
-
