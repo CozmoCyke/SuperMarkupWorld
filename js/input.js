@@ -944,6 +944,13 @@ $(document).ready(function () {
     };
 
     var insertBackpackText = function (text) {
+        var trimmedText = typeof text === 'string' ? $.trim(text) : '';
+        var isTeacherHtmlInsert = window.__SMW_TEACHER_MODE__ && typeof window.__SMW_teacherInsertTemplate === 'function' && /^<\s*[a-z]/i.test(trimmedText);
+
+        if (isTeacherHtmlInsert) {
+            return window.__SMW_teacherInsertTemplate(trimmedText);
+        }
+
         if (!htmlcommandEl || !text) {
             return false;
         }
@@ -1065,16 +1072,66 @@ $(document).ready(function () {
 
     debugLevelPanelEl = $('#debug-level-panel');
     debugLevelSelectEl = $('#debug-level-select');
+    var debugLevelMessageEl = $('#debug-level-message');
     debugAxesOverlayEl = $('#debug-axes-overlay');
     debugAxesAxisXEl = $('.debug-axes-axis-x');
     debugAxesAxisYEl = $('.debug-axes-axis-y');
     debugAxesCoordinateEl = $('.debug-axes-coordinate-label');
+
+    var isTeacherModeActive = function () {
+        return window.__SMW_TEACHER_MODE__ === true || localStorage.getItem('teacherMode') === '1';
+    };
+
+    var setDebugLevelMessage = function (message) {
+        if (!debugLevelMessageEl || !debugLevelMessageEl.length) {
+            return;
+        }
+
+        debugLevelMessageEl.text(message || '');
+    };
+
+    var getDebugLevelEntries = function () {
+        var entries = [];
+        var i;
+
+        for (i = 0; i <= 9; i += 1) {
+            entries.push({
+                value: i,
+                label: String(i)
+            });
+        }
+
+        if (isTeacherModeActive()) {
+            entries.push({
+                value: 20,
+                label: '20 - Niveau secret 20 — Copie du niveau 0'
+            });
+        }
+
+        return entries;
+    };
+
+    var renderDebugLevelOptions = function () {
+        var currentValue = debugLevelSelectEl && debugLevelSelectEl.length ? debugLevelSelectEl.val() : '0';
+
+        if (!debugLevelSelectEl || !debugLevelSelectEl.length) {
+            return;
+        }
+
+        debugLevelSelectEl.empty();
+        getDebugLevelEntries().forEach(function (entry) {
+            debugLevelSelectEl.append($('<option></option>').attr('value', String(entry.value)).text(entry.label));
+        });
+
+        debugLevelSelectEl.val(currentValue);
+    };
 
     var syncDebugLevelSelect = function () {
         if (!debugLevelSelectEl.length) {
             return;
         }
 
+        renderDebugLevelOptions();
         var currentLevel = stats.level;
 
         if (currentLevel === null || currentLevel === undefined) {
@@ -1093,6 +1150,10 @@ $(document).ready(function () {
 
         if (debugLevelPanelEl.hasClass('is-visible')) {
             syncDebugLevelSelect();
+            setDebugLevelMessage('');
+            if (typeof window.__SMW_teacherRefreshModePanel === 'function') {
+                window.__SMW_teacherRefreshModePanel();
+            }
             debugLevelSelectEl.focus();
         }
     };
@@ -1104,7 +1165,11 @@ $(document).ready(function () {
             return;
         }
 
-        window.debugLoadLevel(selectedLevel);
+        if (window.debugLoadLevel(selectedLevel) === false) {
+            setDebugLevelMessage('Le niveau 20 est réservé au mode professeur.');
+        } else {
+            setDebugLevelMessage('');
+        }
     };
 
     var updateDebugAxesOverlay = function () {
@@ -1308,6 +1373,7 @@ $(document).ready(function () {
     window.__SMW_isEditWindowVisible = function () {
         return editWindowVisible;
     };
+    window.__SMW_setDebugLevelMessage = setDebugLevelMessage;
 
     htmlcommandEl = document.getElementById('htmlcommand');
 
@@ -1329,6 +1395,11 @@ $(document).ready(function () {
 
         livePreviewTimer = setTimeout(function () {
             var text = htmlcommandEl.value;
+
+            if (window.__SMW_TEACHER_MODE__ && typeof window.__SMW_teacherLoadSourceText === 'function') {
+                window.__SMW_teacherLoadSourceText(text);
+                return;
+            }
 
             if (text === lastValidCommand) {
                 return;
@@ -1365,6 +1436,9 @@ $(document).ready(function () {
 
     $(document).on('keydown', function (event) {
         if (event.key === 'F12' || event.keyCode === 123) {
+            if (!window.__SMW_TEACHER_MODE__) {
+                return;
+            }
             event.preventDefault();
             event.stopPropagation();
             if (typeof event.stopImmediatePropagation === 'function') {

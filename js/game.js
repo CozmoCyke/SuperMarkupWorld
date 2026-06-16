@@ -11,8 +11,10 @@ $(function () {
             NORMAL_LEVEL_COUNT = 9,
             LAST_NORMAL_LEVEL = NORMAL_LEVEL_COUNT - 1,
             EXPERIMENTAL_LEVEL = NORMAL_LEVEL_COUNT,
-            END_SCREEN_IMPORT_INDEX = NORMAL_LEVEL_COUNT + 1,
+            SECRET_LEVEL = 20,
+            END_SCREEN_IMPORT_INDEX = NORMAL_LEVEL_COUNT + 2,
             levelIndicatorEl = null,
+            lastPlayableLevel = 0,
             getQueryParam = function (name) {
                 var search = window.location.search || '';
                 var match = new RegExp('[?&]' + name + '=([^&#]*)').exec(search);
@@ -32,8 +34,11 @@ $(function () {
         window.__SMW_DEBUG_PREVIEW__ = getQueryParam('debugPreview') === '1' ||
             getQueryParam('preview') === '1' ||
             getQueryParam('runtimePreview') === '1';
+        var isTeacherModeActive = function () {
+            return window.__SMW_TEACHER_MODE__ === true || localStorage.getItem('teacherMode') === '1';
+        };
         window.persistLevelProgress = function (levelValue) {
-            if (window.__SMW_DEBUG_PREVIEW__) {
+            if (window.__SMW_DEBUG_PREVIEW__ || isTeacherModeActive()) {
                 return;
             }
 
@@ -67,10 +72,29 @@ $(function () {
             $('div#speech-bubble').hide();
         };
 
+        var setSecretLevelMessage = function (message) {
+            if (typeof window.__SMW_setDebugLevelMessage === 'function') {
+                window.__SMW_setDebugLevelMessage(message || '');
+            }
+        };
+
+        var canAccessSecretLevel = function () {
+            return isTeacherModeActive();
+        };
+
+        var getLevelImportIndex = function (levelNumber) {
+            if (levelNumber === SECRET_LEVEL) {
+                return NORMAL_LEVEL_COUNT + 1;
+            }
+
+            return levelNumber;
+        };
+
         var renderPlayableLevel = function (levelNumber, options) {
             var hints,
                 speechBubbleIndex = 0,
-                level = $('link[rel="import"]')[levelNumber].import,
+                level = $('link[rel="import"]')[getLevelImportIndex(levelNumber)].import,
+                renderedLevelHtml,
                 onBubbleClose = function () {
                     if (speechBubbleIndex === hints.length - 1) {
                         playable = true;
@@ -114,13 +138,27 @@ $(function () {
 
 
             // Select and display our level.
-            $('.game-window').html(level.querySelector('#level' + levelNumber).innerHTML);
+            renderedLevelHtml = level.querySelector('#level' + levelNumber).innerHTML;
+            if (typeof window.__SMW_getTeacherRenderHtml === 'function') {
+                renderedLevelHtml = window.__SMW_getTeacherRenderHtml(levelNumber, renderedLevelHtml, options || {}) || renderedLevelHtml;
+            }
+
+            $('.game-window').html(renderedLevelHtml);
 
             Collision.updateObstacles('obstacle');
 
+            if (typeof window.__SMW_onGameLevelRendered === 'function') {
+                window.__SMW_onGameLevelRendered(levelNumber, renderedLevelHtml, options || {});
+            }
+
             // Kick off any speech bubbles.
             hints = $('.game-window .hint');
-            updateLevelIndicator(options && options.debug ? 'Edit Niveau expérimental (local)' : 'Edit Niveau ' + parseInt(levelNumber, 10) + '/' + NORMAL_LEVEL_COUNT);
+            if (window.__SMW_TEACHER_MODE__ && typeof window.__SMW_teacherGetDraft === 'function') {
+                var teacherDraft = window.__SMW_teacherGetDraft();
+                updateLevelIndicator('Mode professeur - ' + ((teacherDraft && teacherDraft.metadata && (teacherDraft.metadata.title || teacherDraft.metadata.id)) || 'Brouillon'));
+            } else {
+                updateLevelIndicator(options && options.debug ? 'Edit Niveau expérimental (local)' : 'Edit Niveau ' + parseInt(levelNumber, 10) + '/' + NORMAL_LEVEL_COUNT);
+            }
 
             if (hints.length > 0) {
                 playable = false;
@@ -146,6 +184,8 @@ $(function () {
                 $('div#speech-bubble').css('display', 'none');
             }
 
+            lastPlayableLevel = levelNumber;
+
             if (options && options.debug) {
                 hideStoryLayers();
             }
@@ -162,6 +202,33 @@ $(function () {
             playable = false;
         };
 
+        var requestLevelLoad = function (levelNumber, options) {
+            var parsedLevel = parseInt(levelNumber, 10);
+
+            if (isNaN(parsedLevel)) {
+                return false;
+            }
+
+            if (parsedLevel === SECRET_LEVEL && !canAccessSecretLevel()) {
+                setSecretLevelMessage('Le niveau 20 est réservé au mode professeur.');
+                if (typeof lastPlayableLevel === 'number' && stats.level !== lastPlayableLevel) {
+                    suppressNextLevelRender = true;
+                    stats.level = lastPlayableLevel;
+                    suppressNextLevelRender = false;
+                    renderLevel(lastPlayableLevel, options || {});
+                }
+                return false;
+            }
+
+            setSecretLevelMessage('');
+            suppressNextLevelRender = true;
+            stats.level = parsedLevel;
+            renderLevel(parsedLevel, options || {});
+            stopStoryTimer();
+            suppressNextLevelRender = false;
+            return true;
+        };
+
         window.restartFromEndScreen = function () {
             if (typeof window.debugLoadLevel === 'function') {
                 window.debugLoadLevel(0);
@@ -171,7 +238,20 @@ $(function () {
         };
 
         var renderLevel = function (levelNumber, options) {
-            if (levelNumber > LAST_NORMAL_LEVEL && !(options && options.debug && levelNumber === EXPERIMENTAL_LEVEL)) {
+            if (levelNumber === SECRET_LEVEL && !canAccessSecretLevel()) {
+                setSecretLevelMessage('Le niveau 20 est réservé au mode professeur.');
+                if (typeof lastPlayableLevel === 'number' && lastPlayableLevel !== levelNumber) {
+                    suppressNextLevelRender = true;
+                    stats.level = lastPlayableLevel;
+                    suppressNextLevelRender = false;
+                    renderPlayableLevel(lastPlayableLevel, options || {});
+                }
+                return;
+            }
+
+            if (levelNumber > LAST_NORMAL_LEVEL &&
+                !(levelNumber === SECRET_LEVEL && canAccessSecretLevel()) &&
+                !(options && options.debug && levelNumber === EXPERIMENTAL_LEVEL)) {
                 renderEndScreen();
                 return;
             }
@@ -179,20 +259,12 @@ $(function () {
             renderPlayableLevel(levelNumber, options);
         };
 
+        window.__SMW_requestGameRender = function () {
+            renderLevel(stats.level);
+        };
+
         window.debugLoadLevel = function (levelNumber) {
-            var parsedLevel = parseInt(levelNumber, 10);
-
-            if (isNaN(parsedLevel)) {
-                return;
-            }
-
-            suppressNextLevelRender = true;
-            stats.level = parsedLevel;
-            renderPlayableLevel(parsedLevel, { debug: true });
-
-            stopStoryTimer();
-
-            suppressNextLevelRender = false;
+            return requestLevelLoad(levelNumber, { debug: true });
         };
 
         // When stats object changes, run callback.

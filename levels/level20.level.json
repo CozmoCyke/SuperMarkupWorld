@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "id": "level20",
+    "title": "Niveau secret 20 — Copie du niveau 0",
+    "author": "",
+    "version": "0.1",
+    "language": "fr",
+    "status": "draft",
+    "targetMode": "teacher-builder"
+  },
+  "canvas": {
+    "width": 900,
+    "height": 600,
+    "unit": "px",
+    "grid": {
+      "enabled": false,
+      "step": 20
+    },
+    "snapping": {
+      "enabled": false,
+      "step": 10
+    }
+  },
+  "objects": [
+    {
+      "id": "level20-platform-1",
+      "type": "levelplatform",
+      "tag": "div",
+      "classes": ["obstacle", "levelplatform"],
+      "attributes": {},
+      "style": {
+        "width": "200px",
+        "height": "20px",
+        "bottom": "80px",
+        "left": "48px",
+        "position": "absolute"
+      },
+      "content": "",
+      "text": "",
+      "runtimeRole": "obstacle",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-wall-1",
+      "type": "wall",
+      "tag": "div",
+      "classes": ["obstacle", "wall"],
+      "attributes": {},
+      "style": {
+        "width": "200px",
+        "height": "80px",
+        "bottom": "0px",
+        "left": "48px",
+        "position": "absolute"
+      },
+      "content": "",
+      "text": "",
+      "runtimeRole": "obstacle",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-platform-2",
+      "type": "levelplatform",
+      "tag": "div",
+      "classes": ["obstacle", "levelplatform"],
+      "attributes": {},
+      "style": {
+        "width": "200px",
+        "height": "20px",
+        "bottom": "80px",
+        "right": "60px",
+        "position": "absolute"
+      },
+      "content": "",
+      "text": "",
+      "runtimeRole": "obstacle",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-wall-2",
+      "type": "wall",
+      "tag": "div",
+      "classes": ["obstacle", "wall"],
+      "attributes": {},
+      "style": {
+        "width": "200px",
+        "height": "80px",
+        "bottom": "0px",
+        "right": "60px",
+        "position": "absolute"
+      },
+      "content": "",
+      "text": "",
+      "runtimeRole": "obstacle",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-hint-1",
+      "type": "hint",
+      "tag": "div",
+      "classes": ["hint"],
+      "attributes": {},
+      "style": {
+        "position": "absolute"
+      },
+      "content": "<p>Aide-moi &#224; atteindre le portail et &#224; retrouver mon ami !</p>",
+      "text": "Aide-moi à atteindre le portail et à retrouver mon ami !",
+      "runtimeRole": "decor",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-hint-2",
+      "type": "hint",
+      "tag": "div",
+      "classes": ["hint"],
+      "attributes": {},
+      "style": {
+        "position": "absolute"
+      },
+      "content": "<p>Cr&#233;e un seul div rectangulaire pour atteindre le portail.</p>",
+      "text": "Crée un seul div rectangulaire pour atteindre le portail.",
+      "runtimeRole": "decor",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-hint-3",
+      "type": "hint",
+      "tag": "div",
+      "classes": ["hint"],
+      "attributes": {},
+      "style": {
+        "position": "absolute"
+      },
+      "content": "<p>Un div est un &#233;l&#233;ment d'un site, comme l'herbe ou le portail.</p>",
+      "text": "Un div est un élément d'un site, comme l'herbe ou le portail.",
+      "runtimeRole": "decor",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "level20-hint-4",
+      "type": "hint",
+      "tag": "div",
+      "classes": ["hint"],
+      "attributes": {},
+      "style": {
+        "position": "absolute"
+      },
+      "content": "<p>Clique sur le bouton <span class='blue'>Cr&#233;er</span> pour placer ta plateforme.</p>",
+      "text": "Clique sur le bouton Créer pour placer ta plateforme.",
+      "runtimeRole": "decor",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    },
+    {
+      "id": "goal",
+      "type": "goal",
+      "tag": "div",
+      "classes": ["obstacle", "goal"],
+      "attributes": {},
+      "style": {
+        "right": "100px",
+        "bottom": "100px",
+        "position": "absolute"
+      },
+      "content": "",
+      "text": "",
+      "runtimeRole": "goal",
+      "teacherEditable": true,
+      "sourceTemplate": "",
+      "warnings": []
+    }
+  ],
+  "objectives": [],
+  "validation": [],
+  "dialogues": [],
+  "sourceHtml": "\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\">\n<div class='levels' id='level20'>\n    <div class='obstacle levelplatform' style='width:200px;height:20px;bottom:80px;left:48px'></div>\n    <div class='obstacle wall' style='width:200px;height:80px;bottom:0px;left:48px'></div>\n    <!-- <div class='obstacle platform' style='width:200px;height:20px;bottom:80px;left:30%'></div> -->\n    <div class='obstacle levelplatform' style='width:200px;height:20px;bottom:80px;right:60px'></div>\n    <div class='obstacle wall' style='width:200px;height:80px;bottom:0px;right:60px'></div>\n    <div class='hint'>\n        <p>Aide-moi &#224; atteindre le portail et &#224; retrouver mon ami !</p>\n    </div>\n    <div class='hint'>\n        <p>Cr&#233;e un seul div rectangulaire pour atteindre le portail.</p>\n    </div>\n    <div class='hint'>\n        <p>Un div est un &#233;l&#233;ment d'un site, comme l'herbe ou le portail.</p>\n    </div>\n    <div class='hint'>\n        <p>Clique sur le bouton <span class='blue'>Cr&#233;er</span> pour placer ta plateforme.</p>\n    </div>\n    <div id=\"goal\" class=\"obstacle goal\" style=\"right:100px;bottom:100px;\"></div>\n</div>",
+  "source": "teacher-builder"
+}

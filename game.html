@@ -35,6 +35,7 @@
         <link rel='import' href='levels/level7.html?v=20260610rt5'>
         <link rel='import' href='levels/level8.html?v=20260610rt5'>
         <link rel='import' href='levels/level9.html?v=20260610rt5'>
+        <link rel='import' href='levels/level20.html?v=20260616rt1'>
         <link rel='import' href='levels/level_end.html?v=20260610rt5'>
 
 		<!-- For firefox! -->
@@ -65,6 +66,7 @@
 
 <script src='js/input.js?v=20260613rt1'></script>
 <script src='js/edit-bag-resizer.js?v=20260613rt1'></script>
+<script src='js/teacher-builder.js?v=20260615rt1'></script>
 <script src='js/game.js?v=20260613rt1'></script>
 <script src='js/engine.js?v=20260613rt1'></script>
 
@@ -121,9 +123,79 @@
         <div class='command-window' aria-label='zone de commandes'>
             <section class='edit-window' aria-label='Edit'>
                 <div id='level-indicator' class='level-indicator'>Edit Niveau 1/9</div>
-                <div class='command-box'>
-                    <textarea id='htmlcommand' rows="5" spellcheck="false"> &lt;div style='left:300px;bottom:100px'&gt;&lt;/div&gt;</textarea>
+                <div class='command-hint'>Edit</div>
+                <div class='teacher-toolbar' aria-label='Mode professeur'>
+                    <button type='button' id='teacher-new-level' class='btn teacher-toolbar-button'>Nouveau niveau</button>
+                    <button type='button' id='teacher-open-level' class='btn teacher-toolbar-button'>Ouvrir</button>
+                    <button type='button' id='teacher-save-level' class='btn teacher-toolbar-button'>Enregistrer</button>
+                    <button type='button' id='teacher-save-as-level' class='btn teacher-toolbar-button'>Enregistrer sous</button>
+                    <button type='button' id='teacher-undo-level' class='btn teacher-toolbar-button'>Annuler</button>
+                    <button type='button' id='teacher-redo-level' class='btn teacher-toolbar-button'>Rétablir</button>
+                    <button type='button' id='teacher-test-level' class='btn teacher-toolbar-button'>Tester le niveau</button>
+                    <button type='button' id='teacher-return-edit' class='btn teacher-toolbar-button teacher-toolbar-button--secondary'>Revenir à l'édition</button>
+                    <input type='file' id='teacher-open-file' accept='.json,.level.json,.html,.htm,application/json,text/html' hidden>
                 </div>
+                <div class='teacher-metadata-grid' aria-label='Métadonnées du niveau'>
+                    <label class='teacher-field'>
+                        <span>Identifiant</span>
+                        <input id='teacher-level-id' type='text' autocomplete='off' spellcheck='false'>
+                    </label>
+                    <label class='teacher-field'>
+                        <span>Titre</span>
+                        <input id='teacher-level-title' type='text' autocomplete='off' spellcheck='false'>
+                    </label>
+                    <label class='teacher-field'>
+                        <span>Largeur</span>
+                        <input id='teacher-level-width' type='number' min='1' step='1'>
+                    </label>
+                    <label class='teacher-field'>
+                        <span>Hauteur</span>
+                        <input id='teacher-level-height' type='number' min='1' step='1'>
+                    </label>
+                </div>
+                <div class='command-box'>
+                    <textarea id='htmlcommand' rows="9" spellcheck="false">{&quot;metadata&quot;:{&quot;id&quot;:&quot;level10&quot;,&quot;title&quot;:&quot;Mon nouveau niveau&quot;},&quot;canvas&quot;:{&quot;width&quot;:900,&quot;height&quot;:600},&quot;objects&quot;:[]}</textarea>
+                </div>
+                <div class='teacher-object-editor' aria-label='Objet sélectionné'>
+                    <div class='teacher-object-editor-title'>Objet sélectionné</div>
+                    <div id='teacher-selected-summary' class='teacher-object-summary'>Aucun objet sélectionné</div>
+                    <div class='teacher-object-grid'>
+                        <label class='teacher-field'>
+                            <span>ID</span>
+                            <input id='teacher-selected-id' type='text' autocomplete='off' spellcheck='false'>
+                        </label>
+                        <label class='teacher-field'>
+                            <span>Tag</span>
+                            <input id='teacher-selected-tag' type='text' autocomplete='off' spellcheck='false'>
+                        </label>
+                        <label class='teacher-field teacher-field--wide'>
+                            <span>Classes</span>
+                            <input id='teacher-selected-classes' type='text' autocomplete='off' spellcheck='false'>
+                        </label>
+                        <label class='teacher-field'>
+                            <span>X / left</span>
+                            <input id='teacher-selected-left' type='number' step='1'>
+                        </label>
+                        <label class='teacher-field'>
+                            <span>Y / bottom</span>
+                            <input id='teacher-selected-bottom' type='number' step='1'>
+                        </label>
+                        <label class='teacher-field'>
+                            <span>Largeur</span>
+                            <input id='teacher-selected-width' type='number' min='0' step='1'>
+                        </label>
+                        <label class='teacher-field'>
+                            <span>Hauteur</span>
+                            <input id='teacher-selected-height' type='number' min='0' step='1'>
+                        </label>
+                    </div>
+                    <div class='teacher-object-actions'>
+                        <button type='button' id='teacher-selected-apply' class='btn'>Appliquer</button>
+                        <button type='button' id='teacher-selected-duplicate' class='btn'>Dupliquer</button>
+                        <button type='button' id='teacher-selected-delete' class='btn'>Supprimer</button>
+                    </div>
+                </div>
+                <div id='teacher-validation-status' class='teacher-validation-status'>Mode joueur</div>
             </section>
 
             <div class='edit-bag-divider' role='separator' aria-orientation='vertical' aria-label='Redimensionner Edit et Sac' title='Redimensionner Edit et Sac'></div>
@@ -161,22 +233,16 @@
         </div>
 
         <div id='debug-level-panel' class='debug-level-panel' aria-hidden='true'>
-            <div class='debug-level-title'>Debug niveau</div>
+            <div class='debug-level-title'>F9 — Contrôle du jeu</div>
+            <div id='debug-level-mode' class='debug-level-mode'>Mode actuel : Joueur</div>
+            <div id='debug-level-message' class='debug-level-message' aria-live='polite'></div>
             <div class='debug-level-row'>
+                <label for='debug-level-select' class='debug-level-label'>Niveau :</label>
                 <select id='debug-level-select' class='debug-level-select'>
-                    <option value='0'>0</option>
-                    <option value='1'>1</option>
-                    <option value='2'>2</option>
-                    <option value='3'>3</option>
-                    <option value='4'>4</option>
-                    <option value='5'>5</option>
-                    <option value='6'>6</option>
-                    <option value='7'>7</option>
-                    <option value='8'>8</option>
-                    <option value='9'>9</option>
                 </select>
                 <button id='debug-level-load' class='btn debug-level-load' type='button'>Charger</button>
             </div>
+            <button id='debug-teacher-toggle' class='btn debug-teacher-toggle' type='button'>Activer le mode professeur</button>
         </div>
 
         <!-- audio-->

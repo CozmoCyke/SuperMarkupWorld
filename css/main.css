@@ -123,9 +123,15 @@ h1 {
 }
 
 .game-window{
+    width: 100%;
+    float: none;
+    /*min-height: 100px;*/
+}
+
+body.teacher-editing .game-window,
+body.teacher-testing .game-window {
     width: 70%;
     float: left;
-    /*min-height: 100px;*/
 }
 
 .game-logo-banner {
@@ -185,6 +191,14 @@ h1 {
     grid-template-columns: minmax(320px, var(--edit-bag-edit-width, 58%)) 8px minmax(220px, 1fr);
     align-items: stretch;
     gap: 0;
+}
+
+body:not(.teacher-editing):not(.teacher-testing) .command-window {
+    display: none !important;
+}
+
+body.teacher-testing .command-window {
+    display: none !important;
 }
 
 body.edit-hidden .command-window,
@@ -270,9 +284,9 @@ body.edit-hidden .command-window,
 
 #htmlcommand{
     width: 100%;
-    height: 160px;
-    min-height: 120px;
-    max-height: 320px;
+    height: 200px;
+    min-height: 160px;
+    max-height: 420px;
     resize: vertical;
     box-sizing: border-box;
 }
@@ -281,6 +295,125 @@ body.edit-hidden .command-window,
     display: flex;
     flex: 1 1 auto;
     min-height: 0;
+}
+
+.teacher-toolbar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.teacher-toolbar-button {
+    min-height: 42px;
+    padding: 8px 10px;
+    line-height: 1.05;
+    white-space: normal;
+}
+
+.teacher-toolbar-button--secondary {
+    grid-column: span 2;
+}
+
+.teacher-metadata-grid,
+.teacher-object-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.teacher-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 0.84em;
+    font-weight: bold;
+}
+
+.teacher-field span {
+    font-size: 0.92em;
+}
+
+.teacher-field input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+.teacher-field--wide {
+    grid-column: span 2;
+}
+
+.teacher-object-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 2px solid #000;
+    background: rgba(255, 255, 255, 0.68);
+}
+
+.teacher-object-editor-title {
+    font-size: 0.95em;
+    font-weight: bold;
+}
+
+.teacher-object-summary,
+.teacher-validation-status {
+    padding: 8px 10px;
+    border: 2px solid #000;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 0.88em;
+    line-height: 1.25;
+    white-space: pre-line;
+}
+
+.teacher-object-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.teacher-object-actions .btn {
+    min-width: 108px;
+}
+
+.teacher-validation-status {
+    margin-top: 4px;
+    color: #114;
+}
+
+.teacher-validation-status.is-valid {
+    color: #0a5b22;
+}
+
+.teacher-validation-status.is-invalid {
+    color: #8a1c1c;
+}
+
+.teacher-editing .game-window [data-teacher-object-id] {
+    outline: 2px dashed rgba(0, 0, 0, 0.18);
+    cursor: pointer;
+}
+
+.teacher-editing .game-window [data-teacher-object-id].is-selected {
+    outline: 4px solid #0f766e;
+    outline-offset: 2px;
+}
+
+.teacher-testing .teacher-toolbar,
+.teacher-testing .teacher-metadata-grid,
+.teacher-testing .teacher-object-editor,
+.teacher-testing .teacher-validation-status {
+    display: none !important;
+}
+
+.teacher-testing .command-hint {
+    display: none;
 }
 
 .backpack-row {
@@ -462,6 +595,29 @@ body.edit-hidden .command-window,
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
+}
+
+.debug-level-label {
+    font-weight: bold;
+}
+
+.debug-level-mode {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    border: 2px solid #000;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.debug-level-message {
+    min-height: 1.2em;
+    margin-bottom: 8px;
+    color: #7a4a00;
+    font-size: 0.86em;
+    line-height: 1.2;
+    white-space: pre-line;
 }
 
 .debug-level-select {
@@ -471,6 +627,14 @@ body.edit-hidden .command-window,
 
 .debug-level-load {
     min-width: 6em;
+}
+
+.debug-teacher-toggle {
+    margin-top: 8px;
+    width: 100%;
+    min-height: 42px;
+    white-space: normal;
+    line-height: 1.1;
 }
 
 .level-end-screen {
